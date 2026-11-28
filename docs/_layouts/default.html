@@ -76,11 +76,11 @@
       gap: 0.5rem;
     }
 
-    /* Compact Hero Section */
+    /* Hero Section */
     .im-hero {
       background: var(--im-bg-gradient);
       color: #ffffff;
-      padding: 5.25rem 0 2rem;
+      padding: 4rem 0 3.5rem;
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -132,44 +132,6 @@
     .im-card:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Distinct, theme-aware ad container */
-    :root,
-    [data-bs-theme="light"] {
-      --im-ad-bg: #f1f5f9;
-      --im-ad-border: rgba(15, 23, 42, 0.12);
-    }
-
-    [data-bs-theme="dark"] {
-      --im-ad-bg: #161b26;
-      --im-ad-border: rgba(255, 255, 255, 0.14);
-    }
-
-    .im-ad-slot {
-      background-color: var(--im-ad-bg);
-      border: 1px solid var(--im-ad-border);
-      border-radius: 0.75rem;
-      padding: 0.75rem;
-      margin-bottom: 2rem;
-    }
-
-    .im-ad-label {
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--bs-secondary-color);
-      display: block;
-      text-align: right;
-      margin-bottom: 0.35rem;
-    }
-
-    .im-ad-container {
-      min-height: 90px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
     }
 
     /* Footer */
@@ -293,39 +255,36 @@
   </nav>
 
   <!-- Hero Header Block -->
-  <header class="im-hero">
-    <div class="container-xl">
+  <header class="im-hero mt-5 pt-5">
+    <div class="container-xl pt-3">
       <div class="row align-items-center g-4">
-        <div class="{% if page.url == '/' %}col-lg-7{% else %}col-lg-10{% endif %}">
-          <div class="d-inline-flex align-items-center gap-2 px-2 py-1 rounded-pill bg-primary bg-opacity-20 text-primary border border-primary border-opacity-30 mb-2 small">
+        <div class="col-lg-7">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary bg-opacity-20 text-primary border border-primary border-opacity-30 mb-3 fs-7">
             <span class="badge bg-primary">v{{ site.magick.version | default: "7.1.1" }}</span>
-            <span class="text-light">Latest Stable Release</span>
+            <span class="small text-light">Latest Stable Release</span>
           </div>
-          <h1 class="display-6 fw-bold mb-2 tracking-tight">{{ page.title }}</h1>
-          <p class="text-light opacity-75 mb-3 fs-6">{{ page.description }}</p>
-          {% if page.url == '/' %}
-          <div class="d-flex flex-wrap gap-2">
-            <a href="/download/" class="btn btn-primary px-3 fw-semibold d-flex align-items-center gap-2 shadow-sm">
+          <h1 class="display-4 fw-bold mb-3 tracking-tight">{{ page.title }}</h1>
+          <p class="lead text-light opacity-75 mb-4 fs-5">{{ page.description }}</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="/download/" class="btn btn-primary btn-lg px-4 fw-semibold d-flex align-items-center gap-2 shadow">
               <i class="bi bi-download"></i> Get ImageMagick
             </a>
-            <a href="/command-line-processing/" class="btn btn-outline-light px-3 fw-semibold d-flex align-items-center gap-2">
+            <a href="/command-line-processing/" class="btn btn-outline-light btn-lg px-4 fw-semibold d-flex align-items-center gap-2">
               <i class="bi bi-terminal"></i> Documentation
             </a>
           </div>
-          {% endif %}
         </div>
 
-        {% if page.url == '/' %}
-        <!-- Terminal Quickstart Preview (Homepage Only) -->
+        <!-- Terminal Quickstart Preview -->
         <div class="col-lg-5">
           <div class="terminal-card">
-            <div class="terminal-header py-1 px-3">
+            <div class="terminal-header">
               <div class="terminal-dot bg-danger"></div>
               <div class="terminal-dot bg-warning"></div>
               <div class="terminal-dot bg-success"></div>
               <span class="small text-secondary font-mono ms-2">quickstart.sh</span>
             </div>
-            <div class="p-3 text-light font-mono small" style="line-height: 1.4;">
+            <div class="p-3 text-light font-mono small">
               <div class="text-secondary"># Install via your favorite Package Manager</div>
               <div class="text-success">$ apt install imagemagick</div>
               <div class="text-secondary mt-2"># Convert PNG to WebP with compression</div>
@@ -335,7 +294,6 @@
             </div>
           </div>
         </div>
-        {% endif %}
       </div>
     </div>
   </header>
@@ -346,23 +304,6 @@
       <div class="row g-5">
         <!-- Main Column -->
         <div class="col-lg-8">
-          <!-- Optimal In-Content Ad Slot (Above Documentation, Below Hero Summary) -->
-          {% unless page.no_ads %}
-          <aside class="im-ad-slot" aria-label="Advertisement">
-            <div class="im-ad-container">
-               <ins class="adsbygoogle"
-                    style="display:block; width:100%;"
-                    data-ad-client="ca-pub-3129977114552745"
-                    data-ad-slot="1083537442"
-                    data-ad-format="horizontal"
-                    data-full-width-responsive="true"></ins>
-               <script>
-                    (adsbygoogle = window.adsbygoogle || []).push({});
-               </script>
-             </div>
-           </aside>
-          {% endunless %}
-
           {{ content }}
         </div>
 
@@ -377,6 +318,19 @@
                 <p class="small text-body-secondary mb-3">Help maintain and sustain ImageMagick development.</p>
                 <iframe src="https://github.com/sponsors/ImageMagick/button" title="Sponsor ImageMagick" height="35" width="114" class="border-0"></iframe>
               </div>
+            </div>
+
+            <!-- Banner Ad Container -->
+            <div class="text-center px-0 px-md-2 mb-4" style="min-height: 280px;">
+              <ins class="adsbygoogle"
+                   style="display:block"
+                   data-ad-format="auto"
+                   data-ad-client="ca-pub-3129977114552745"
+                   data-full-width-responsive="true"
+                   data-ad-slot="1083537442"></ins>
+              <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+              </script>
             </div>
 
             <!-- Quick Links Navigation -->
