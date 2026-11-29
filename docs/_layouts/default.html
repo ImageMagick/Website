@@ -400,22 +400,6 @@
       const applied = theme === 'auto' ? (systemDark ? 'dark' : 'light') : theme;
       document.documentElement.setAttribute('data-bs-theme', applied);
     }
-
-    (function() {
-      function hideBlockedAd() {
-        const wrapper = document.getElementById('im-ad-wrapper');
-        if (!wrapper) return;
-        const ins = wrapper.querySelector('ins.adsbygoogle');
-        const scriptBlocked = typeof window.adsbygoogle === 'undefined' || !Array.isArray(window.adsbygoogle) && typeof window.adsbygoogle.push !== 'function';
-        const adUnfilled = ins && (ins.getAttribute('data-ad-status') === 'unfilled' || ins.offsetHeight === 0 || getComputedStyle(ins).display === 'none');
-        if (scriptBlocked || adUnfilled) {
-          wrapper.style.display = 'none';
-        }
-      }
-
-      window.addEventListener('load', function() {
-        setTimeout(hideBlockedAd, 1200);
-      });
     })();
   </script>
   <div style="visibility: hidden;">
