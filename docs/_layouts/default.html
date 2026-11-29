@@ -80,10 +80,18 @@
     .im-hero {
       background: var(--im-bg-gradient);
       color: #ffffff;
-      padding: 4rem 0 3.5rem;
+      padding: 2.5rem 0 2.25rem;
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Ad Aside Styling */
+    .im-ad-aside {
+      background-color: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.75rem;
+      padding: 0.75rem;
     }
 
     .im-hero::before {
@@ -132,21 +140,6 @@
     .im-card:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Ad Container Collapse on AdBlock / Unfilled */
-    .im-ad-aside {
-      min-height: 280px;
-      transition: all 0.3s ease;
-    }
-
-    .im-ad-aside:has(ins.adsbygoogle[data-ad-status="unfilled"]),
-    .im-ad-aside:has(ins.adsbygoogle:empty),
-    .im-ad-aside.ad-blocked {
-      display: none !important;
-      min-height: 0 !important;
-      margin-bottom: 0 !important;
-      padding: 0 !important;
     }
 
     /* Footer */
@@ -270,8 +263,8 @@
   </nav>
 
   <!-- Hero Header Block -->
-  <header class="im-hero mt-5 pt-5">
-    <div class="container-xl pt-3">
+  <header class="im-hero mt-5 pt-4">
+    <div class="container-xl pt-1">
       <div class="row align-items-center g-4">
         <div class="col-lg-7">
           <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary bg-opacity-20 text-primary border border-primary border-opacity-30 mb-3 fs-7">
@@ -319,6 +312,16 @@
       <div class="row g-5">
         <!-- Main Column -->
         <div class="col-lg-8">
+          <aside id="im-ad-wrapper" class="im-ad-aside mb-4 text-center">
+            <ins class="adsbygoogle"
+                 style="display:block; height:90pt;"
+                 data-ad-client="ca-pub-3129977114552745"
+                 data-ad-slot="1083537442"></ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </aside>
+
           {{ content }}
         </div>
 
@@ -333,21 +336,6 @@
                 <p class="small text-body-secondary mb-3">Help maintain and sustain ImageMagick development.</p>
                 <iframe src="https://github.com/sponsors/ImageMagick/button" title="Sponsor ImageMagick" height="35" width="114" class="border-0"></iframe>
               </div>
-            </div>
-
-            <!-- Banner Ad Container -->
-            <div class="im-ad-aside text-center px-0 px-md-2 mb-4" id="sidebar-ad-container">
-              <ins class="adsbygoogle"
-                   style="display:block"
-                   data-ad-format="auto"
-                   data-ad-client="ca-pub-3129977114552745"
-                   data-full-width-responsive="true"
-                   data-ad-slot="1083537442"></ins>
-              <script>
-                try {
-                  (adsbygoogle = window.adsbygoogle || []).push({});
-                } catch (e) {}
-              </script>
             </div>
 
             <!-- Quick Links Navigation -->
@@ -413,15 +401,22 @@
       document.documentElement.setAttribute('data-bs-theme', applied);
     }
 
-    // Collapse ad containers if blocked by an ad blocker or left unfilled
-    window.addEventListener('load', function() {
-      document.querySelectorAll('.im-ad-aside').forEach(function(container) {
-        const adIns = container.querySelector('ins.adsbygoogle');
-        if (!adIns || adIns.innerHTML.trim() === "" || adIns.getAttribute('data-ad-status') === 'unfilled' || adIns.offsetHeight === 0) {
-          container.classList.add('ad-blocked');
+    (function() {
+      function hideBlockedAd() {
+        const wrapper = document.getElementById('im-ad-wrapper');
+        if (!wrapper) return;
+        const ins = wrapper.querySelector('ins.adsbygoogle');
+        const scriptBlocked = typeof window.adsbygoogle === 'undefined' || !Array.isArray(window.adsbygoogle) && typeof window.adsbygoogle.push !== 'function';
+        const adUnfilled = ins && (ins.getAttribute('data-ad-status') === 'unfilled' || ins.offsetHeight === 0 || getComputedStyle(ins).display === 'none');
+        if (scriptBlocked || adUnfilled) {
+          wrapper.style.display = 'none';
         }
+      }
+
+      window.addEventListener('load', function() {
+        setTimeout(hideBlockedAd, 1200);
       });
-    });
+    })();
   </script>
   <div style="visibility: hidden;">
     <div class="gcse-search"></div>
