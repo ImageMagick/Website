@@ -80,10 +80,27 @@
     .im-hero {
       background: var(--im-bg-gradient);
       color: #ffffff;
-      padding: 0.5rem 0 1.5rem; /* was 4rem 0 3.5rem (+ pt-5 / pt-3 utilities in markup) */
+      padding: 3.2rem 0 2.8rem;
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Ad Aside Container */
+    .im-ad-aside {
+      background-color: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .im-ad-aside ins.adsbygoogle {
+      display: block;
+      height: 90pt;
+      min-height: 90pt;
+      max-height: 90pt;
     }
 
     .im-hero::before {
@@ -96,19 +113,6 @@
       background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
       pointer-events: none;
     }
-
-    /* Hero compaction (~40% shorter). Type scale and spacing tightened to match. */
-    .im-hero h1 {
-      font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.25rem); /* was display-4 (3.5rem) */
-      margin-bottom: 0.5rem !important;
-    }
-    .im-hero .lead {
-      font-size: 1rem;
-      margin-bottom: 1rem !important;
-    }
-    .im-hero .terminal-header { padding: 0.4rem 0.85rem; }
-    .im-hero .terminal-card .font-mono { font-size: 0.8rem; padding: 0.6rem 0.85rem !important; }
-    .im-hero .terminal-card .font-mono .mt-2 { margin-top: 0.25rem !important; }
 
     /* Terminal Widget */
     .terminal-card {
@@ -145,14 +149,6 @@
     .im-card:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Ad aside: amber tint sets it apart from the page body and the purple sponsor card; works in light and dark themes */
-    .im-ad-aside {
-      background-color: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      border-radius: 0.75rem;
-      padding: 1rem;
     }
 
     /* Footer */
@@ -276,21 +272,21 @@
   </nav>
 
   <!-- Hero Header Block -->
-  <header class="im-hero mt-5">
-    <div class="container-xl">
-      <div class="row align-items-center g-3">
+  <header class="im-hero mt-5 pt-4">
+    <div class="container-xl pt-2">
+      <div class="row align-items-center g-4">
         <div class="col-lg-7">
-          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary bg-opacity-20 text-primary border border-primary border-opacity-30 mb-2 fs-7">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary bg-opacity-20 text-primary border border-primary border-opacity-30 mb-3 fs-7">
             <span class="badge bg-primary">v{{ site.magick.version | default: "7.1.1" }}</span>
             <span class="small text-light">Latest Stable Release</span>
           </div>
-          <h1 class="fw-bold mb-2 tracking-tight">{{ page.title }}</h1>
-          <p class="lead text-light opacity-75 mb-3">{{ page.description }}</p>
-          <div class="d-flex flex-wrap gap-2">
-            <a href="/download/" class="btn btn-primary px-4 fw-semibold d-flex align-items-center gap-2 shadow">
+          <h1 class="display-4 fw-bold mb-3 tracking-tight">{{ page.title }}</h1>
+          <p class="lead text-light opacity-75 mb-4 fs-5">{{ page.description }}</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="/download/" class="btn btn-primary btn-lg px-4 fw-semibold d-flex align-items-center gap-2 shadow">
               <i class="bi bi-download"></i> Get ImageMagick
             </a>
-            <a href="/command-line-processing/" class="btn btn-outline-light px-4 fw-semibold d-flex align-items-center gap-2">
+            <a href="/command-line-processing/" class="btn btn-outline-light btn-lg px-4 fw-semibold d-flex align-items-center gap-2">
               <i class="bi bi-terminal"></i> Documentation
             </a>
           </div>
@@ -325,16 +321,15 @@
       <div class="row g-5">
         <!-- Main Column -->
         <div class="col-lg-8">
-          <!-- Google ad (moved from right sidebar) -->
-          <aside class="im-ad-aside text-center mb-4" style="min-height: 280px;">
+          <aside class="im-ad-aside text-center">
             <ins class="adsbygoogle"
-                 style="display:block"
-                 data-ad-format="auto"
+                 style="display:block; height:90pt;"
+                 data-ad-format="horizontal"
                  data-ad-client="ca-pub-3129977114552745"
                  data-full-width-responsive="true"
                  data-ad-slot="1083537442"></ins>
             <script>
-              (adsbygoogle = window.adsbygoogle || []).push({});
+                  (adsbygoogle = window.adsbygoogle || []).push({});
             </script>
           </aside>
 
