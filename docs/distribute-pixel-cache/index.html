@@ -1,6 +1,6 @@
 ---
 title: "Distributed Pixel Cache"
-description: "Learn how ImageMagick leverages a distributed pixel cache to offload memory and disk requirements across remote servers for processing large images and sequences."
+description: "Learn how ImageMagick leverages a distributed pixel cache to offload memory and disk requirements across remote servers or local Unix sockets for processing large images and sequences."
 ---
 
 <div class="container-fluid px-0">
@@ -8,10 +8,10 @@ description: "Learn how ImageMagick leverages a distributed pixel cache to offlo
   <div class="row mb-4">
     <div class="col-12">
       <p class="lead text-body-secondary">
-        A distributed pixel cache extends the traditional single-host pixel cache across multiple remote servers. This allows storage and transactional capacity to scale significantly, making it ideal for processing massive images or large image sequences when local resources are constrained.
+        A distributed pixel cache extends the traditional single-host pixel cache across multiple remote servers or local Unix domain sockets. This allows storage and transactional capacity to scale significantly, making it ideal for processing massive images or large image sequences when local resources are constrained.
       </p>
       <p class="text-muted small">
-        When local resource limits are reached during image read or processing operations, ImageMagick automatically contacts one or more designated remote pixel cache servers to store or retrieve pixel data seamlessly.
+        When local resource limits are reached during image read or processing operations, ImageMagick automatically contacts one or more designated pixel cache servers to store or retrieve pixel data seamlessly.
       </p>
     </div>
   </div>
@@ -30,14 +30,55 @@ description: "Learn how ImageMagick leverages a distributed pixel cache to offlo
     </div>
 
     <p class="mt-3">
-      When the distributed pixel cache transmits image pixels, it secures the data through two primary mechanisms. First, it scrambles the pixel data, rendering it as random digital noise to anyone attempting to intercept or spy on the network. Second, it applies a tamper-proof cryptographic signature, ensuring the data originated from a trusted source and has not been altered or forged in transit. However, these built-in protection mechanisms are not cryptographically strong, meaning they remain vulnerable to sophisticated attacks and should not be relied upon for high-security environments. For truly secure communication across networks, you may need to implement dedicated cryptographic security measures such as encrypted tunnels or secure loopback configurations:
+      When the distributed pixel cache transmits image pixels, it secures the data through two primary mechanisms. First, it scrambles the pixel data, rendering it as random digital noise to anyone attempting to intercept or spy on the network. Second, it applies a tamper-proof cryptographic signature, ensuring the data originated from a trusted source and has not been altered or forged in transit. However, these built-in protection mechanisms are not cryptographically strong, meaning they remain vulnerable to sophisticated attacks and should not be relied upon for high-security environments. For truly secure communication, implement dedicated transport-level security measures:
     </p>
 
-
     <ul class="text-body-secondary">
-      <li><strong>Restrict to Loopback:</strong> If distributed caching is only used across processes on the same machine, bind the server strictly to <code>127.0.0.1</code> to eliminate adjacent network visibility.</li>
-      <li><strong>Enforce Encrypted Tunnels:</strong> For multi-host deployments, never expose the plaintext TCP port directly. Route traffic through an encrypted, authenticated tunnel (such as WireGuard, IPsec, or an SSH port forward) to provide confidentiality and integrity at the network layer.</li>
+      <li><strong>Use Unix Domain Sockets (POSIX):</strong> On Unix-like systems, configure <code>cache:unix-socket</code> to bypass the TCP network stack entirely. The socket is created with mode <code>0600</code> so only the owning user can connect, and <code>cache:shared-secret</code> along with the HMAC/keystream layer remains strictly enforced on both ends. Place the socket inside a private, owner-restricted directory (such as <code>/run/magick/</code>) rather than a shared world-writable directory like <code>/tmp</code>, as the stale-socket check can be raced in shared directories.</li>
+      <li><strong>Restrict to Loopback:</strong> If using TCP across processes on the same machine, bind the server strictly to <code>127.0.0.1</code> to eliminate adjacent network visibility.</li>
+      <li><strong>Enforce Encrypted Tunnels:</strong> For multi-host deployments, never expose a plaintext TCP port directly. Route traffic through an encrypted, authenticated tunnel—such as WireGuard, IPsec, an SSH TCP port forward, or forwarding a Unix domain socket over SSH (<code>ssh -L /local/dpc.sock:/run/magick/dpc.sock host</code>) or bridging via <code>socat</code>.</li>
     </ul>
+  </section>
+
+  <!-- Unix Domain Sockets Section -->
+  <section class="mb-5">
+    <h2 class="h4 pb-2 border-bottom mb-3">Unix Domain Sockets</h2>
+    <p>
+      ImageMagick supports Unix domain sockets for local inter-process pixel caching without TCP overhead, as well as secure remote forwarding over SSH.
+    </p>
+
+    <div class="row g-4 mb-3">
+      <div class="col-md-6">
+        <div class="card h-100 border-0 bg-body-tertiary shadow-sm">
+          <div class="card-body">
+            <h3 class="h6 fw-bold mb-2">Server Configuration &amp; Lifecycle</h3>
+            <p class="small text-muted mb-2">
+              Setting the <code>cache:unix-socket</code> policy in <code>policy.xml</code> instructs the server to listen on the specified filesystem path instead of a TCP socket, ignoring the CLI port argument while preserving existing CLI and API signatures.
+            </p>
+            <ul class="small text-muted mb-0 ps-3">
+              <li><strong>Permissions:</strong> Created with mode <code>0600</code>, restricting connections solely to the owning user.</li>
+              <li><strong>Startup &amp; Stale Files:</strong> On startup, an existing socket file is replaced only if no active server responds on it. The server refuses to remove regular files or overwrite a live server, raising an <code>UnableToBind</code> fatal error on failure.</li>
+              <li><strong>Shutdown:</strong> The socket file is left in place when the server stops and is safely reclaimed on the next startup.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100 border-0 bg-body-tertiary shadow-sm">
+          <div class="card-body">
+            <h3 class="h6 fw-bold mb-2">Client Addressing &amp; Routing</h3>
+            <p class="small text-muted mb-2">
+              A <code>cache:hosts</code> entry is interpreted as a Unix socket if it is specified as an absolute path (e.g., <code>/run/magick/dpc.sock</code>) or prefixed with <code>unix:</code> (e.g., <code>unix:dpc.sock</code>).
+            </p>
+            <ul class="small text-muted mb-0 ps-3">
+              <li><strong>Mixed Lists:</strong> Unix socket paths can be combined with standard <code>host:port</code> TCP entries in a comma- or space-separated list and will participate in round-robin distribution as usual.</li>
+              <li><strong>Path Syntax:</strong> Unix entries bypass <code>host:port</code> splitting, so colons within paths are permitted. However, commas and spaces are not supported in socket paths because they act as list delimiters.</li>
+              <li><strong>Socket Options:</strong> Unix connections record port <code>0</code> internally and automatically skip TCP-specific options (<code>TCP_NODELAY</code> and <code>SO_KEEPALIVE</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Usage Examples Section -->
@@ -55,6 +96,27 @@ $ magick -limit memory 1GiB -limit map 2GiB -limit disk 4GiB \
       </div>
     </div>
 
+    <h3 class="h5 mt-4 mb-3">Unix Domain Socket Cache</h3>
+    <p>Configure both <code>shared-secret</code> and <code>unix-socket</code> in <code>policy.xml</code>, start the server (the port argument is ignored), and connect via a Unix socket path:</p>
+    <div class="card bg-body-tertiary border-0 shadow-sm mb-3">
+      <div class="card-body">
+        <pre class="mb-0 font-monospace text-body-secondary"><code>&lt;!-- policy.xml --&gt;
+&lt;policy domain="cache" name="shared-secret" value="<em>passphrase</em>" stealth="true"/&gt;
+&lt;policy domain="cache" name="unix-socket" value="/run/magick/dpc.sock"/&gt;</code></pre>
+      </div>
+    </div>
+    <div class="card bg-body-tertiary border-0 shadow-sm mb-3">
+      <div class="card-body">
+        <pre class="mb-0 font-monospace text-body-secondary"><samp>$ magick -distribute-cache 6668 &amp;  # port is ignored when unix-socket policy is set
+$ magick -limit memory 1GiB -limit map 2GiB -limit disk 4GiB \
+  -define registry:cache:hosts=unix:/run/magick/dpc.sock \
+  myhugeimage.jpg -sharpen 5x2 myhugeimage.png</samp></pre>
+      </div>
+    </div>
+    <p class="small text-muted">
+      For remote access over a Unix socket, forward the socket over SSH (<code>ssh -L /local/dpc.sock:/run/magick/dpc.sock host</code>) or bridge it using <code>socat</code>.
+    </p>
+
     <h3 class="h5 mt-4 mb-3">Restrict to Loopback (127.0.0.1) Example</h3>
     <p>Bind the server strictly to 127.0.0.1 to eliminate adjacent network visibility when processes run on the same machine:</p>
     <div class="card bg-body-tertiary border-0 shadow-sm mb-3">
@@ -67,7 +129,7 @@ $ magick -limit memory 1GiB -limit map 2GiB -limit disk 4GiB \
     </div>
 
     <h3 class="h5 mt-4 mb-3">Multi-Server Cluster Cache</h3>
-    <p>Deploy pixel cache servers on multiple hosts to distribute storage load:</p>
+    <p>Deploy pixel cache servers on multiple hosts (or mix TCP endpoints and Unix domain sockets) to distribute storage load:</p>
     <div class="card bg-body-tertiary border-0 shadow-sm mb-3">
       <div class="card-body">
         <pre class="mb-0 font-monospace text-body-secondary"><samp>$ magick -distribute-cache 6668 &amp;  # start on 192.168.100.50
@@ -79,7 +141,7 @@ $ magick -limit memory 1GiB -limit map 2GiB -limit disk 4GiB \
     </div>
 
     <p class="small text-muted mt-3">
-      When multiple hosts are listed, ImageMagick contacts servers in a round-robin fashion to distribute load across the cluster. Smaller images or operations below local <code>-limit</code> thresholds are allocated directly on the host desktop.
+      When multiple hosts or sockets are listed, ImageMagick contacts servers in a round-robin fashion to distribute load across the cluster. Smaller images or operations below local <code>-limit</code> thresholds are allocated directly on the host desktop.
     </p>
   </section>
 
@@ -93,7 +155,7 @@ $ magick -limit memory 1GiB -limit map 2GiB -limit disk 4GiB \
           <div class="card-body">
             <h3 class="h6 fw-bold mb-2">Network Impact on Performance</h3>
             <p class="small text-muted mb-0">
-              Shuffling pixel data over network sockets introduces latency. Algorithms accessing virtual pixels (such as <code>-sharpen</code>) may perform up to 3&times; slower than algorithms operating solely on authentic pixels (such as <code>-negate</code>) due to increased traffic.
+              Shuffling pixel data over network sockets introduces latency. Algorithms accessing virtual pixels (such as <code>-sharpen</code>) may perform up to 3&times; slower than algorithms operating solely on authentic pixels (such as <code>-negate</code>) due to increased traffic. Using local Unix domain sockets avoids TCP stack overhead for same-host workloads.
             </p>
           </div>
         </div>
@@ -101,9 +163,9 @@ $ magick -limit memory 1GiB -limit map 2GiB -limit disk 4GiB \
       <div class="col-md-6">
         <div class="card h-100 border-0 bg-body-tertiary shadow-sm">
           <div class="card-body">
-            <h3 class="h6 fw-bold mb-2">Strict Compatibility Checks</h3>
+            <h3 class="h6 fw-bold mb-2">Strict Compatibility &amp; Platform Checks</h3>
             <p class="small text-muted mb-0">
-              Clients can only connect to matching cache servers. Compatibility requires identical library interface versions, quantum depth, HDRI status, OS word size, endianness, and shared secret passphrases. An exception is thrown if attributes mismatch.
+              Clients can only connect to matching cache servers. Compatibility requires identical library interface versions, quantum depth, HDRI status, OS word size, endianness, and shared secret passphrases. An exception is thrown if attributes mismatch. Note that Unix domain sockets are not supported on Windows—specifying a Unix socket entry or setting the <code>cache:unix-socket</code> policy on Windows returns an explicit unsupported error.
             </p>
           </div>
         </div>
