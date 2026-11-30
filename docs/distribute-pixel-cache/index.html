@@ -57,7 +57,7 @@ description: "Learn how ImageMagick leverages a distributed pixel cache to offlo
             </p>
             <ul class="small text-muted mb-0 ps-3">
               <li><strong>Permissions:</strong> Created with mode <code>0600</code>, restricting connections solely to the owning user.</li>
-              <li><strong>Startup &amp; Stale Files:</strong> On startup, an existing socket file is replaced only if no active server responds on it. The server refuses to remove regular files or overwrite a live server, raising an <code>UnableToBind</code> fatal error on failure.</li>
+              <li><strong>Startup &amp; Stale Files:</strong> On startup, an existing socket file is replaced only if no active server responds on it. The server refuses to remove regular files or overwrite a live server, raising an <code>unable to bind</code> fatal error on failure.</li>
               <li><strong>Shutdown:</strong> The socket file is left in place when the server stops and is safely reclaimed on the next startup.</li>
             </ul>
           </div>
