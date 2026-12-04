@@ -915,7 +915,7 @@ enough (see intensity-sigma ). When the neighborhood diameter is greater
 than zero, it specifies the neighborhood size regardless of
 spatial-sigma. Otherwise, the neighborhood diameter is proportional to
 spatial-sigma.</p>
-<p>The default value for the intensity and spatial sigmas are <var>0.75*diameter</var> and <var>0.25*diameter</var> respectively.</p>
+<p>By default, intensity sigma equals the diagonal of the neighborhood, and spatial sigma is one quarter of that diagonal. The diagonal is <code>sqrt(width*width + height*height)</code>. If you omit the height, it defaults to the width.</p>
 
 
 <div class="option-heading">
