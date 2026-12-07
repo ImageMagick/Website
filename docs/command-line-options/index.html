@@ -4,21 +4,27 @@ topic: "CLI"
 description: "Explore the complete ImageMagick command-line option reference, with detailed explanations and practical examples for image conversion, editing, automation, scripting, and advanced processing."
 ---
 <style>
-  .cli-reference { --cli-accent: #8b5cf6; --cli-accent-2: #f59e0b; position: relative; }
-  .cli-reference .reference-toolbar { position: sticky; top: 76px; z-index: 1020; margin: -1rem 0 2.25rem; padding: 1rem; border: 1px solid var(--bs-border-color-translucent); border-radius: 1rem; background: color-mix(in srgb, var(--bs-body-bg) 88%, transparent); box-shadow: 0 12px 35px rgba(15,23,42,.10); backdrop-filter: blur(16px); }
+  .cli-reference { --cli-accent: #8b5cf6; --cli-accent-2: #f59e0b; --cli-sticky-top: 76px; --cli-offset: 210px; position: relative; }
+  .cli-reference .reference-toolbar { position: sticky; top: var(--cli-sticky-top); z-index: 1020; margin: -1rem 0 .75rem; padding: .75rem 1rem; border: 1px solid var(--bs-border-color-translucent); border-radius: 1rem; background: color-mix(in srgb, var(--bs-body-bg) 88%, transparent); box-shadow: 0 12px 35px rgba(15,23,42,.10); backdrop-filter: blur(16px); }
   .cli-reference .finder-label { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bs-secondary-color); }
-  .cli-reference .finder-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(12rem,.72fr) auto; gap: .75rem; align-items: end; }
+  .cli-reference .finder-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(12rem,.72fr) auto auto; gap: .75rem; align-items: end; }
+  .cli-reference .finder-toggle { min-height: 44px; border-radius: .7rem; white-space: nowrap; }
+  .cli-reference .reference-toolbar.is-collapsed { width: max-content; max-width: 100%; margin-left: auto; padding: .35rem; border-radius: 999px; }
+  .cli-reference .reference-toolbar.is-collapsed .finder-row { display: flex; }
+  .cli-reference .reference-toolbar.is-collapsed .finder-row > :not(.finder-toggle) { display: none; }
+  .cli-reference .reference-toolbar.is-collapsed .finder-toggle { min-height: 36px; border-radius: 999px; }
+  .cli-reference .finder-extras { margin: 0 0 2.25rem; padding: 0 1rem; }
   .cli-reference .form-control, .cli-reference .form-select { min-height: 44px; border-radius: .7rem; }
-  .cli-reference .alphabet { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .8rem; }
+  .cli-reference .alphabet { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
   .cli-reference .alphabet a { display: grid; place-items: center; width: 1.85rem; height: 1.85rem; border-radius: .45rem; color: var(--bs-secondary-color); text-decoration: none; font: 600 .78rem var(--im-font-mono, monospace); }
   .cli-reference .alphabet a:hover, .cli-reference .alphabet a:focus { color: #fff; background: var(--cli-accent); }
   .cli-reference .reference-intro { margin-bottom: 2.5rem; padding: 1.25rem 1.4rem; border-left: 4px solid var(--cli-accent); border-radius: 0 .8rem .8rem 0; background: var(--bs-tertiary-bg); }
   .cli-reference .reference-intro p { margin: 0; }
-  .cli-reference .option-heading { position: relative; scroll-margin-top: 172px; margin: 3.25rem 0 1.15rem; padding: 1.15rem 1.25rem; text-align: left; border: 1px solid var(--bs-border-color-translucent); border-left: 4px solid var(--cli-accent); border-radius: .85rem; background: linear-gradient(135deg, color-mix(in srgb, var(--cli-accent) 9%, var(--bs-body-bg)), var(--bs-body-bg)); box-shadow: 0 8px 24px rgba(15,23,42,.055); }
+  .cli-reference .option-heading { position: relative; scroll-margin-top: var(--cli-offset); margin: 3.25rem 0 1.15rem; padding: 1.15rem 1.25rem; text-align: left; border: 1px solid var(--bs-border-color-translucent); border-left: 4px solid var(--cli-accent); border-radius: .85rem; background: linear-gradient(135deg, color-mix(in srgb, var(--cli-accent) 9%, var(--bs-body-bg)), var(--bs-body-bg)); box-shadow: 0 8px 24px rgba(15,23,42,.055); }
   .cli-reference .option-heading h2 { margin: 0; font: 600 clamp(1.08rem, 2vw, 1.35rem)/1.45 var(--im-font-mono, monospace); letter-spacing: -.02em; overflow-wrap: anywhere; }
   .cli-reference .option-heading h2 + h2 { margin-top: .45rem; padding-top: .45rem; border-top: 1px dashed var(--bs-border-color); }
   .cli-reference .option-heading .anchor { position: absolute; inset: 0; }
-  .cli-reference .letter-anchor { position: absolute; top: -180px; }
+  .cli-reference .letter-anchor { position: absolute; inset: 0; }
   .cli-reference p, .cli-reference li, .cli-reference dd { line-height: 1.72; }
   .cli-reference p.lead { margin: 0 0 1rem; font-size: 1.08rem; font-weight: 500; color: var(--bs-emphasis-color); }
   .cli-reference code:not(pre code) { padding: .12rem .35rem; border: 1px solid var(--bs-border-color-translucent); border-radius: .35rem; background: var(--bs-tertiary-bg); color: color-mix(in srgb, var(--cli-accent) 72%, var(--bs-emphasis-color)); }
@@ -31,8 +37,18 @@ description: "Explore the complete ImageMagick command-line option reference, wi
   .cli-reference .back-to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1030; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cli-accent); color: white; box-shadow: 0 10px 25px rgba(124,58,237,.35); opacity: 0; transform: translateY(12px); pointer-events: none; transition: .2s ease; }
   .cli-reference .back-to-top.visible { opacity: 1; transform: none; pointer-events: auto; }
   .cli-reference .reading-progress { position: fixed; inset: 0 0 auto; z-index: 2000; height: 3px; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--cli-accent), var(--cli-accent-2)); }
-  .cli-reference :target { scroll-margin-top: 172px; }
-  @media (max-width: 767.98px) { .cli-reference .reference-toolbar { top: 68px; } .cli-reference .finder-row { grid-template-columns: 1fr; } .cli-reference .finder-row .btn { width: 100%; } .cli-reference .alphabet { display: none; } .cli-reference .option-heading { margin-top: 2.5rem; padding: 1rem; } }
+  .cli-reference [id], .cli-reference :target { scroll-margin-top: var(--cli-offset); }
+  @media (max-width: 767.98px) {
+    .cli-reference { --cli-sticky-top: 68px; --cli-offset: 200px; }
+    .cli-reference .reference-toolbar { padding: .6rem; }
+    .cli-reference .finder-row { grid-template-columns: minmax(0,1fr) auto auto; grid-template-areas: "search search search" "browse jump toggle"; gap: .5rem; }
+    .cli-reference .finder-search { grid-area: search; } .cli-reference .finder-browse { grid-area: browse; min-width: 0; }
+    .cli-reference #jumpButton { grid-area: jump; } .cli-reference .finder-toggle { grid-area: toggle; }
+    .cli-reference .finder-row .finder-label, .cli-reference .finder-row .btn-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .cli-reference .reference-toolbar.is-collapsed .finder-toggle .btn-text { position: static !important; width: auto; height: auto; clip: auto; }
+    .cli-reference .alphabet { display: none; }
+    .cli-reference .option-heading { margin-top: 2.5rem; padding: 1rem; }
+  }
   @media (prefers-reduced-motion: reduce) { .cli-reference *, .cli-reference *::before, .cli-reference *::after { scroll-behavior: auto !important; transition: none !important; } }
 </style>
 
@@ -42,11 +58,11 @@ description: "Explore the complete ImageMagick command-line option reference, wi
   <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
   <section class="reference-toolbar" aria-label="Command-line option finder">
     <div class="finder-row">
-      <div>
+      <div class="finder-search">
         <label class="finder-label mb-1" for="optionSearch">Find an option</label>
         <input class="form-control" id="optionSearch" type="search" placeholder="Type blur, resize, color…" autocomplete="off" aria-describedby="searchHint">
       </div>
-      <div>
+      <div class="finder-browse">
         <label class="finder-label mb-1" for="optionSelect">Browse all options</label>
         <select class="form-select" id="optionSelect">
           <option value="">Select a CLI option…</option>
@@ -358,11 +374,14 @@ description: "Explore the complete ImageMagick command-line option reference, wi
           <option value="#write-mask">-write-mask</option>
         </select>
       </div>
-      <button class="btn btn-primary px-3" id="jumpButton" type="button"><i class="bi bi-arrow-down-circle me-1"></i> Jump</button>
+      <button class="btn btn-primary px-3" id="jumpButton" type="button" aria-label="Jump to option"><i class="bi bi-arrow-down-circle me-1"></i><span class="btn-text"> Jump</span></button>
+      <button class="btn btn-outline-secondary px-3 finder-toggle" id="finderToggle" type="button" aria-expanded="true" title="Hide the option finder"><i class="bi bi-chevron-bar-up me-1"></i><span class="btn-text">Hide</span></button>
     </div>
+  </section>
+  <div class="finder-extras">
     <div id="searchHint" class="form-text">Press Enter to jump to the first matching option.</div>
     <nav class="alphabet" aria-label="Browse options alphabetically"><a href="#letter-a" data-letter="A" aria-label="Options beginning with A">A</a><a href="#letter-b" data-letter="B" aria-label="Options beginning with B">B</a><a href="#letter-c" data-letter="C" aria-label="Options beginning with C">C</a><a href="#letter-d" data-letter="D" aria-label="Options beginning with D">D</a><a href="#letter-e" data-letter="E" aria-label="Options beginning with E">E</a><a href="#letter-f" data-letter="F" aria-label="Options beginning with F">F</a><a href="#letter-g" data-letter="G" aria-label="Options beginning with G">G</a><a href="#letter-h" data-letter="H" aria-label="Options beginning with H">H</a><a href="#letter-i" data-letter="I" aria-label="Options beginning with I">I</a><a href="#letter-k" data-letter="K" aria-label="Options beginning with K">K</a><a href="#letter-l" data-letter="L" aria-label="Options beginning with L">L</a><a href="#letter-m" data-letter="M" aria-label="Options beginning with M">M</a><a href="#letter-n" data-letter="N" aria-label="Options beginning with N">N</a><a href="#letter-o" data-letter="O" aria-label="Options beginning with O">O</a><a href="#letter-p" data-letter="P" aria-label="Options beginning with P">P</a><a href="#letter-q" data-letter="Q" aria-label="Options beginning with Q">Q</a><a href="#letter-r" data-letter="R" aria-label="Options beginning with R">R</a><a href="#letter-s" data-letter="S" aria-label="Options beginning with S">S</a><a href="#letter-t" data-letter="T" aria-label="Options beginning with T">T</a><a href="#letter-u" data-letter="U" aria-label="Options beginning with U">U</a><a href="#letter-v" data-letter="V" aria-label="Options beginning with V">V</a><a href="#letter-w" data-letter="W" aria-label="Options beginning with W">W</a></nav>
-  </section>
+  </div>
   <div class="reference-intro">
 <p class="lead">Below is a complete list of command-line options recognized by the ImageMagick <a href="/command-line-tools/">command-line tools</a>. If you want a description of a particular option, choose its name from the option finder above to jump directly to it. Unless otherwise noted, each option is recognized by the commands: <a href="/magick/">magick</a> and <a href="/mogrify/">mogrify</a>.</p>
   </div>
@@ -7978,7 +7997,51 @@ but with strict boolean masking. </p>
   const topButton = document.getElementById('backToTop');
   const progress = document.getElementById('readingProgress');
   const original = [...select.options].slice(1).map(o => ({ value: o.value, text: o.textContent }));
-  const go = value => { if (!value) return; const target = document.querySelector(value); if (target) { history.pushState(null, '', value); target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } };
+  const root = document.getElementById('cli-reference');
+  const toolbar = root.querySelector('.reference-toolbar');
+  const toggle = document.getElementById('finderToggle');
+  const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  // Keep jump targets clear of the sticky finder by reserving its real height.
+  const setOffset = () => {
+    const top = parseFloat(getComputedStyle(toolbar).top) || 0;
+    root.style.setProperty('--cli-offset', Math.ceil(top + toolbar.offsetHeight + 16) + 'px');
+  };
+  const findTarget = hash => { try { return hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; } catch (_) { return null; } };
+  const scrollToTarget = (target, behavior) => { setOffset(); (target.closest('.option-heading') || target).scrollIntoView({ behavior, block: 'start' }); };
+  const go = value => { const target = findTarget(value); if (target) { if (location.hash !== value) history.pushState(null, '', value); scrollToTarget(target, smooth()); } };
+  const setCollapsed = (collapsed, remember) => {
+    toolbar.classList.toggle('is-collapsed', collapsed);
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    toggle.title = collapsed ? 'Show the option finder' : 'Hide the option finder';
+    toggle.innerHTML = collapsed ? '<i class="bi bi-search me-1"></i><span class="btn-text">Find an option</span>' : '<i class="bi bi-chevron-bar-up me-1"></i><span class="btn-text">Hide</span>';
+    if (remember) { try { localStorage.setItem('im-cli-finder-collapsed', collapsed ? '1' : '0'); } catch (_) {} }
+    setOffset();
+  };
+  let startCollapsed = false;
+  try { startCollapsed = localStorage.getItem('im-cli-finder-collapsed') === '1'; } catch (_) {}
+  setCollapsed(startCollapsed, false);
+  toggle.addEventListener('click', () => {
+    const collapse = !toolbar.classList.contains('is-collapsed');
+    setCollapsed(collapse, true);
+    if (!collapse) search.focus({ preventScroll: true });
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(setOffset).observe(toolbar); else addEventListener('resize', setOffset);
+  root.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const hash = link.getAttribute('href');
+    if (findTarget(hash)) { e.preventDefault(); go(hash); }
+  });
+  addEventListener('popstate', () => { const t = findTarget(location.hash); if (t) scrollToTarget(t, 'instant'); });
+  if (location.hash) {
+    // Re-align a deep link (e.g. #bias) once our offset is known, and again after images above it load.
+    const initial = location.hash;
+    let userMoved = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(type => addEventListener(type, () => { userMoved = true; }, { once: true, passive: true }));
+    const realign = () => { const t = findTarget(location.hash); if (t && !userMoved && location.hash === initial) scrollToTarget(t, 'instant'); };
+    realign();
+    if (document.readyState !== 'complete') addEventListener('load', realign, { once: true });
+  }
   const filter = () => {
     const q = search.value.trim().toLowerCase().replace(/^[-+]/, '');
     const matches = original.filter(o => o.text.toLowerCase().includes(q));
