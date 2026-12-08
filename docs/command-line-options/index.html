@@ -34,8 +34,6 @@ description: "Explore the complete ImageMagick command-line option reference, wi
   .cli-reference table { border-color: var(--bs-border-color); }
   .cli-reference table th { background: color-mix(in srgb, var(--cli-accent) 10%, var(--bs-tertiary-bg)); }
   .cli-reference img { border-radius: .75rem; }
-  .cli-reference .back-to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1030; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cli-accent); color: white; box-shadow: 0 10px 25px rgba(124,58,237,.35); opacity: 0; transform: translateY(12px); pointer-events: none; transition: .2s ease; }
-  .cli-reference .back-to-top.visible { opacity: 1; transform: none; pointer-events: auto; }
   .cli-reference .reading-progress { position: fixed; inset: 0 0 auto; z-index: 2000; height: 3px; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--cli-accent), var(--cli-accent-2)); }
   .cli-reference [id], .cli-reference :target { scroll-margin-top: var(--cli-offset); }
   @media (max-width: 767.98px) {
@@ -8759,7 +8757,6 @@ $ magick photo.jpg \( +clone -thumbnail 150x150 -write thumb.jpg +delete \) -str
 
 <p>In the example, the face (white in the mask) stays sharp while the rest of the photo is blurred. Use <code>+write-mask</code> to remove the mask from images. <a href="#region">-region</a> is a shortcut for a rectangular write mask. Also see <a href="#read-mask">-read-mask</a>, which controls which pixels are read rather than written. In ImageMagick 7, <a href="#clip-mask">-clip-mask</a> is another name for the same write mask.</p>
 
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 </div>
 <script>
 (() => {
