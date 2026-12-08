@@ -8763,7 +8763,6 @@ $ magick photo.jpg \( +clone -thumbnail 150x150 -write thumb.jpg +delete \) -str
   const select = document.getElementById('optionSelect');
   const search = document.getElementById('optionSearch');
   const jump = document.getElementById('jumpButton');
-  const topButton = document.getElementById('backToTop');
   const progress = document.getElementById('readingProgress');
   const original = [...select.options].slice(1).map(o => ({ value: o.value, text: o.textContent }));
   const root = document.getElementById('cli-reference');
@@ -8831,9 +8830,7 @@ $ magick photo.jpg \( +clone -thumbnail 150x150 -write thumb.jpg +delete \) -str
   const update = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    topButton.classList.toggle('visible', scrollY > 800);
   };
   addEventListener('scroll', update, { passive: true }); update();
-  topButton.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 })();
 </script>
