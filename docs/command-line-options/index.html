@@ -8661,7 +8661,7 @@ href="#stretch">-stretch</a>, and <a href="#style">-style</a>. </p>
 
 <p class="lead">Applies white balancing to an image according to a grayworld assumption in the LAB colorspace.</p>
 
-<p>The "gray world" assumption is that, on average, the colors in a typical scene add up to a neutral gray. If an image's average color is instead tinted (for example yellow-orange under indoor lighting, or blue in shade), the tint is assumed to come from the light, and is removed by shifting the colors until the average is neutral. Use <code>-define white-balance:vibrance=value{%}</code> to change the color vibrance of the a & b channels.</p>
+<p>The "gray world" assumption is that, on average, the colors in a typical scene add up to a neutral gray. If an image's average color is instead tinted (for example yellow-orange under indoor lighting, or blue in shade), the tint is assumed to come from the light, and is removed by shifting the colors until the average is neutral. Use <code>-define white-balance:vibrance=value{% raw %}{%}{% endraw %}</code> to change the color vibrance of the a & b channels.</p>
 
 <pre class="p-3 mb-2 text-body-secondary bg-body-tertiary cli"><samp>$ magick indoor.jpg -white-balance balanced.jpg
 $ magick indoor.jpg -define white-balance:vibrance=50% -white-balance balanced-vivid.jpg</samp></pre>
