@@ -5,6 +5,68 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [7.1.2-38](https://github.com/ImageMagick/ImageMagick/compare/7.1.2-37...7.1.2-38) - 2026-12-13
+
+### Merged
+
+- Bump ubuntu from `d66b366` to `a8417de` in /.devcontainer [`#9186`](https://github.com/ImageMagick/ImageMagick/pull/9186)
+
+### Commits
+
+- beta release [`4b3dc8f`](https://github.com/ImageMagick/ImageMagick/commit/4b3dc8fb4a2ebf7a32be243bd40bb0fc99b55cac)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-974f-3pp8-c4vr [`f7d3d12`](https://github.com/ImageMagick/ImageMagick/commit/f7d3d1280e8895c9d8db6b3b30625fe223992e7e)
+- find the correction location for subimage-search for two images of the same dimensions [`9b598e4`](https://github.com/ImageMagick/ImageMagick/commit/9b598e48ffe4a065d33b1d8dcd637166901cde41)
+- an off-by-one wrote one slot past a buffer under certain circumstances [`2366eeb`](https://github.com/ImageMagick/ImageMagick/commit/2366eeb557122ec545ef55ac57632bea3f4ecded)
+- check for empty splay-tree + return the value for GetNextValueInLinkedList without a reset [`45b81ee`](https://github.com/ImageMagick/ImageMagick/commit/45b81eef26b9766bb9bba0e6cc59cabec3d5f9d3)
+- FormatLocaleStringList() NUL-terminates the buffer whenever the formatted output fills or overflows [`bbc29bf`](https://github.com/ImageMagick/ImageMagick/commit/bbc29bf8449ea7b57529d03e6273320fda946838)
+- AcquireRandomInfoTLS() range-checks the 64-bit ThreadResource limit before narrowing it to size_t [`2285c72`](https://github.com/ImageMagick/ImageMagick/commit/2285c7222055fae08fb2d8ab097ae3251a27aa8f)
+- MagickSetImagePixelColor() now calls SyncCacheViewAuthenticPixels() and returns its status [`83e5651`](https://github.com/ImageMagick/ImageMagick/commit/83e5651f198006bd04471201a689f53a8e3550be)
+- Cosmetic. [`92e8d0d`](https://github.com/ImageMagick/ImageMagick/commit/92e8d0d02e178a67f0e4b754a513c4a3da4090db)
+- Revert patch to fix AIX build (#9182) [`0c2a54b`](https://github.com/ImageMagick/ImageMagick/commit/0c2a54b673d9538c006eff8e3208818d16f8ba85)
+- revert base64 ABI change [`23da2e1`](https://github.com/ImageMagick/ImageMagick/commit/23da2e1283dc699e452a4b44d700e6a36fa915a8)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-fx3c-vcf5-3fxf [`6c1acb0`](https://github.com/ImageMagick/ImageMagick/commit/6c1acb0732b89f6f67d96b4dfac0af2982c2b2e4)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-94qf-gw9c-hgpg [`00eb442`](https://github.com/ImageMagick/ImageMagick/commit/00eb442fde5ce3bc78feb7da098c94f2f0b9eeb8)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-2cx6-mprq-r5j6 [`5e68f4b`](https://github.com/ImageMagick/ImageMagick/commit/5e68f4bcfc3d9693b50758b935ea3ebed4b218ef)
+- https://github.com/ImageMagick/ImageMagick/issues/9133 [`da36960`](https://github.com/ImageMagick/ImageMagick/commit/da36960d135080a38245b13c06555844d914d274)
+- fftw_cleanup() could run while another thread was still using a plan [`08637ee`](https://github.com/ImageMagick/ImageMagick/commit/08637ee6a93a4eb9cd2d34abbd6e315034449c48)
+- Channels left out by -channel, and the mask channels, were skipped before opying them [`6a54e41`](https://github.com/ImageMagick/ImageMagick/commit/6a54e41140f4f865128b453cfd00b85a563609f3)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-7895-9fv7-766p [`4d312f4`](https://github.com/ImageMagick/ImageMagick/commit/4d312f4f1543faa1d941e69bc51f590eb198dbf3)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-7r3f-5pgr-4jvh [`e3a6a67`](https://github.com/ImageMagick/ImageMagick/commit/e3a6a6702d99b7efea4871c06c57f04873a7f10b)
+- support the guided image filter [`3db5507`](https://github.com/ImageMagick/ImageMagick/commit/3db5507465bf13bcf3d6df2c1d3fef722fd06f01)
+- eliminate compiler warning [`b5faea4`](https://github.com/ImageMagick/ImageMagick/commit/b5faea44d4ba66b02cfa3e70c4b11454720b754e)
+- support guided image filter [`365c152`](https://github.com/ImageMagick/ImageMagick/commit/365c1520141188dc31f24d483683917adba01789)
+- improve documentation [`b6adbdc`](https://github.com/ImageMagick/ImageMagick/commit/b6adbdca0fe154b747505ae2ccaff2ea37846b68)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-97qw-mhgq-mqm5 [`35ec892`](https://github.com/ImageMagick/ImageMagick/commit/35ec892d8f25a48646ba2b8cc4f4bd07efc6a952)
+- https://github.com/ImageMagick/ImageMagick/issues/9183 [`f1c6465`](https://github.com/ImageMagick/ImageMagick/commit/f1c64651450b9ac2430c261aef54665563a7b6db)
+- compare expected size vs. file size to prevent huge resource consumption [`f829418`](https://github.com/ImageMagick/ImageMagick/commit/f829418ddcca130e684c2c72f1fb84358a4fc863)
+- https://github.com/ImageMagick/ImageMagick/issues/9184 [`5f6a5b2`](https://github.com/ImageMagick/ImageMagick/commit/5f6a5b222bebeb45a9a24b2d2c5f452d630245ad)
+- -red-primary was missing a break + -respect-parentheses resets the drawing settings [`598390a`](https://github.com/ImageMagick/ImageMagick/commit/598390a08856c5b30f1a590f9ac0d75bfcd13526)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-fcp7-h6cg-gm9g [`6de5c65`](https://github.com/ImageMagick/ImageMagick/commit/6de5c653704cd3b99abcf9e2015f47dfda000b5a)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-x4xh-p2vh-mrg3 [`d6324a1`](https://github.com/ImageMagick/ImageMagick/commit/d6324a1c02fe3bb1ce52f929d68e6750eb4975c7)
+- Only sign the MSIX files when publishing a release. [`c46be88`](https://github.com/ImageMagick/ImageMagick/commit/c46be880aad0c0f44b84299c56f7a05137b4701d)
+- Switch to 7z on Windows. [`e63750a`](https://github.com/ImageMagick/ImageMagick/commit/e63750a46d580831ab4489a1761a6ff1d271f45b)
+- reader and writer now check that the per-row byte count can't overflow [`be9b4aa`](https://github.com/ImageMagick/ImageMagick/commit/be9b4aabb849562d9b1c82971c411f2cf96de9f4)
+- latest documentation update [`be678e3`](https://github.com/ImageMagick/ImageMagick/commit/be678e3931ef6523a7ce76d4746a460ca5a1e081)
+- Corrected tests for Q32 and Q64. [`aa7afb3`](https://github.com/ImageMagick/ImageMagick/commit/aa7afb33fad16c9f79e70659c270d4ff6659f6a6)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-rrg6-6h8x-q83f [`3e42e24`](https://github.com/ImageMagick/ImageMagick/commit/3e42e24f1da0e005ec2b7087fb7aeddfd6f5496c)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-rrg6-6h8x-q83f [`1ce51c8`](https://github.com/ImageMagick/ImageMagick/commit/1ce51c8607b86b7eee42566a8497673656c81a6c)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-2gxp-3jh9-jx92 [`581e812`](https://github.com/ImageMagick/ImageMagick/commit/581e8121bf793c5bf3bcba156d7b4059c7105e36)
+- more robust EOF check [`97e9c0d`](https://github.com/ImageMagick/ImageMagick/commit/97e9c0d2a12b7f1e2c4674647fe2fa1f5aef46ad)
+- convert huge, NaN or near-zero double values into safe integers, reciprocals, etc. [`305c5a2`](https://github.com/ImageMagick/ImageMagick/commit/305c5a27ac25fea6ef36e1a4bff2f30c9139d5a4)
+- fix possible memory leak edge cases [`5a82259`](https://github.com/ImageMagick/ImageMagick/commit/5a8225999f1f20a10be4190ffa0b89384e2e3640)
+- fix edge cases for possible memory leak [`bac6174`](https://github.com/ImageMagick/ImageMagick/commit/bac61747c64c533de3642c79e0eddbead6c98ada)
+- fixed edge case memory/file leaks [`0868125`](https://github.com/ImageMagick/ImageMagick/commit/0868125cea4d61a46b6c48a6bc72d9d5e71b06f6)
+- a user policy cannot loosen the system policy + check policy for delegates [`d9f82b0`](https://github.com/ImageMagick/ImageMagick/commit/d9f82b028030f45a1031a4b73226d411ebb13c57)
+- check policy for backup files and fd:N [`0952015`](https://github.com/ImageMagick/ImageMagick/commit/09520157ed14c1b4e3c07d6c2c052dd3924a0278)
+- don't skip the delegate policy check [`c6056e1`](https://github.com/ImageMagick/ImageMagick/commit/c6056e13fc54bf29168b13464ec668e38b7372d6)
+- Correct the value in our policy (GHSA-9m33-v4q4-4q69) [`7b26742`](https://github.com/ImageMagick/ImageMagick/commit/7b267421bb391049feda3b1dbce0b3e0421724ab)
+- Updated the dependencies. [`2b5e676`](https://github.com/ImageMagick/ImageMagick/commit/2b5e67603dc471aff76df9a5523a712e897ce9fb)
+- add PCL to the coder list [`f5ae747`](https://github.com/ImageMagick/ImageMagick/commit/f5ae7477d149906cb4845fb0ffde1bbfae5375af)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-f3cg-97v8-wfg8 [`bc9599b`](https://github.com/ImageMagick/ImageMagick/commit/bc9599b77027e5116c162b8f27ba5d46b4bae3f1)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-46x2-79cw-652w [`de29bbb`](https://github.com/ImageMagick/ImageMagick/commit/de29bbb2c1cd06d7b224bcba6128ff2414836da9)
+- Disable signing because of billing issues in Azure. [`2de4aad`](https://github.com/ImageMagick/ImageMagick/commit/2de4aad3fa84e2eecd442b3b5bd4f4f6361e8710)
+- release [`66f4398`](https://github.com/ImageMagick/ImageMagick/commit/66f4398441a0cdc08324962a98b0c472f7df0cee)
+
 ## [7.1.2-37](https://github.com/ImageMagick/ImageMagick/compare/7.1.2-36...7.1.2-37) - 2026-12-06
 
 ### Merged
