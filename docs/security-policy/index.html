@@ -181,6 +181,10 @@ topic: "Tools"
 
   &lt;!-- Prevent access to file descriptors (fd:). -->
   &lt;policy domain="path" rights="none" pattern="[Ff][Dd]:*"/>
+  &lt;!-- Prevent stdin/stdout/stderr access through their device nodes. -->
+  &lt;policy domain="path" rights="none" pattern="/dev/stdin"/>
+  &lt;policy domain="path" rights="none" pattern="/dev/stdout"/>
+  &lt;policy domain="path" rights="none" pattern="/dev/stderr"/>
 
   &lt;!-- Prevent access to operating system configuration files. -->
   &lt;policy domain="path" rights="none" pattern="/etc/*"/>
