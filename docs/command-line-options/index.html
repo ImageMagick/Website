@@ -8273,11 +8273,11 @@ titled <code>bird.miff</code> and whose width is 512 and height is 480.</p>
 
 <p>This option applies the transformation matrix from a previous <a href="#affine">-affine</a> option.</p>
 
-<pre class="p-3 mb-2 text-body-secondary bg-body-tertiary cli"><samp>$ magick -affine 2,2,-2,2,0,0 -transform bird.ppm bird.jpg</samp></pre>
+<pre class="p-3 mb-2 text-body-secondary bg-body-tertiary cli"><samp>$ magick bird.ppm -affine 2,2,-2,2,0,0 -transform bird.jpg</samp></pre>
 
-<p>This operator has been superseded by the <a href="#distort">-distort</a> <code>AffineProjection</code> method, which gives better quality and more control (see also <a href="#virtual-pixel">-virtual-pixel</a> and <a href="#interpolate">-interpolate</a>). The example above becomes:</p>
+<p>This operator has been superseded by the <a href="#distort">-distort</a> <code>AffineProjection</code> method, which gives better quality and more control (see also <a href="#virtual-pixel">-virtual-pixel</a> and <a href="#interpolate">-interpolate</a>). Use <code>+distort</code> to fit the canvas to the transformed image as <code>-transform</code> does.</p>
 
-<pre class="p-3 mb-2 text-body-secondary bg-body-tertiary cli"><samp>$ magick bird.ppm -distort AffineProjection 2,2,-2,2,0,0 bird.jpg</samp></pre>
+<pre class="p-3 mb-2 text-body-secondary bg-body-tertiary cli"><samp>$ magick bird.ppm +distort AffineProjection 2,2,-2,2,0,0 bird.jpg</samp></pre>
 
 <div class="option-heading">
   <h2><a class="anchor" id="transparent"></a>-transparent <var>color</var></h2>
