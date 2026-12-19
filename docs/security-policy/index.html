@@ -199,11 +199,11 @@ topic: "Tools"
     rendered.  Paths are matched in canonical form, so "../" sequences and
     symbolic links cannot be used to leave a granted directory.
   -->
-  &lt;!-- <policy domain="path" rights="none" pattern="*"/> -->
-  &lt;!-- <policy domain="path" rights="read" pattern="/srv/images/incoming/*"/> -->
-  &lt;!-- <policy domain="path" rights="read|write" pattern="/srv/images/derived/*"/> -->
-  &lt;!-- <policy domain="path" rights="read|write" pattern="/magick/tmp/*"/> -->
-  &lt;!-- <policy domain="path" rights="read" pattern="/usr/share/fonts/*"/> -->
+  &lt;!-- &lt;policy domain="path" rights="none" pattern="*"/> -->
+  &lt;!-- &lt;policy domain="path" rights="read" pattern="/srv/images/incoming/*"/> -->
+  &lt;!-- &lt;policy domain="path" rights="read|write" pattern="/srv/images/derived/*"/> -->
+  &lt;!-- &lt;policy domain="path" rights="read|write" pattern="/magick/tmp/*"/> -->
+  &lt;!-- &lt;policy domain="path" rights="read" pattern="/usr/share/fonts/*"/> -->
 
   &lt;!-- Disallow reading from or writing to stdin/stdout via "-". -->
   &lt;policy domain="path" rights="none" pattern="-"/>
@@ -278,10 +278,10 @@ topic: "Tools"
     color profile from a file with the profile option.  INFO and JSON write
     image properties as text (e.g. "info:").
   -->
-  &lt;!-- <policy domain="coder" rights="read" pattern="{CANVAS,GRADIENT,XC}"/> -->
-  &lt;!-- <policy domain="coder" rights="read|write" pattern="{MPR,NULL}"/> -->
-  &lt;!-- <policy domain="coder" rights="read" pattern="{ICC,ICM}"/> -->
-  &lt;!-- <policy domain="coder" rights="write" pattern="{INFO,JSON}"/> -->
+  &lt;!-- &lt;policy domain="coder" rights="read" pattern="{CANVAS,GRADIENT,XC}"/> -->
+  &lt;!-- &lt;policy domain="coder" rights="read|write" pattern="{MPR,NULL}"/> -->
+  &lt;!-- &lt;policy domain="coder" rights="read" pattern="{ICC,ICM}"/> -->
+  &lt;!-- &lt;policy domain="coder" rights="write" pattern="{INFO,JSON}"/> -->
 
   &lt;!-- Deny the scripting, URL and video modules outright, at module level. -->
   &lt;policy domain="module" rights="none" pattern="{MSL,URL,VIDEO}"/>
@@ -292,7 +292,7 @@ topic: "Tools"
   &lt;!-- Optional: refuse any path that passes through a symbolic link.  Leave
        this disabled if the application or its temporary directory is reached
        through a symbolic link (e.g. a "current" release directory). -->
-  &lt;!-- <policy domain="system" name="symlink" rights="none" pattern="follow"/> -->
+  &lt;!-- &lt;policy domain="system" name="symlink" rights="none" pattern="follow"/> -->
 &lt;/policymap>
 </code></pre>
     </div>
