@@ -289,6 +289,8 @@ description: "Maximize image processing with the -define command-line option, ta
             <td class="fw-semibold text-primary">filter:lobes=<var class="text-secondary">count</var></td>
             <td class="text-body">Set number of lobes for Sinc/Bessel filter (support range).</td>
           </tr>
+          <tr>                                                                                                                      <td class="fw-semibold text-primary">filter:sharp-grid=<var class="text-secondary">input|output</var></td>
+            <td class="text-body">MagicKernelSharp2013 and MagicKernelSharp2021 only: the grid the Sharp step acts on when enlarging. <code>input</code> (default) is sharpest; <code>output</code> (Magic Kernel then Sharp) nearly removes halos and is softer. Reductions are unaffected.</td>                                                                                 </tr>
           <tr>
             <td class="fw-semibold text-primary">filter:sigma=<var class="text-secondary">value</var></td>
             <td class="text-body">Set sigma value for Gaussian filter. Default is 0.5.</td>
