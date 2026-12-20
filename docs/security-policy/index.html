@@ -286,6 +286,10 @@ topic: "Tools"
   &lt;!-- Deny the scripting, URL and video modules outright, at module level. -->
   &lt;policy domain="module" rights="none" pattern="{MSL,URL,VIDEO}"/>
 
+  &lt;!-- Never let an SVG or MVG document read image files it names, even when
+       the caller asks with -define svg:external-references=true. -->
+  &lt;policy domain="system" name="svg" rights="none" pattern="external-references"/>
+
   &lt;!-- Treat filenames with percent signs (%) as plain text rather than formatting placeholders. -->
   &lt;policy domain="system" name="filename:literal" value="true"/>
 
