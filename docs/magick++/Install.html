@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta charset="utf-8">
 <title>Magick++ API: Install Magick++</title>
 <link rel="stylesheet" href="magick.css" />
 </head>
@@ -32,7 +32,7 @@
 <p style="margin-bottom: 0cm">The author has personally verified that Magick++ compiles and runs using the following compiler/platform combinations:</p>
 <br />
 <p align="center" style="margin-bottom: 0cm"><b>Tested Configurations</b></p>
-<table width="100%" border="1" cellpadding="2" cellspacing="3">
+<table style="border:1px solid; border-spacing:3px; width:100%">
 <tr>
 <td>
 <p align="center"><b>Operating System</b></p></td>
@@ -106,7 +106,7 @@
 <p style="margin-bottom: 0cm">Users of Magick++ have reported that the following configurations work with Magick++:</p>
 <br />
 <p align="center" style="margin-bottom: 0cm"><b>Other Known Working Configurations</b></p>
-<table width="100%" border="1" cellpadding="2" cellspacing="2">
+<table style="border:1px solid; border-spacing:2px; width:100%">
 <tr>
 <td>
 <p align="center"><b>Operating System</b></p></td>
@@ -116,7 +116,7 @@
 <p align="center"><b>Compiler</b></p></td>
 <td>
 <p><b>Reported By</b></p></td></tr>
-<tr valign="top">
+<tr style="vertical-align:top">
 <td>
 <p><font size="2">Red Hat Linux 8.0</font></p></td>
 <td>
@@ -125,7 +125,7 @@
 <p><font size="2">EGCS 1.1.2</font></p></td>
 <td>
 <p><font size="2">Dr. Alexander Zimmermann &lt;Alexander.Zimmermann@fmi.uni-passau.de&gt;</font></p></td></tr>
-<tr valign="top">
+<tr style="vertical-align:top">
 <td>
 <p><font size="2">Red Hat Linux 7.0</font></p></td>
 <td>
@@ -134,7 +134,7 @@
 <p><font size="2">GCC 2.95.2</font></p></td>
 <td>
 <p><font size="2">Dr. Alexander Zimmermann &lt;Alexander.Zimmermann@fmi.uni-passau.de&gt;</font></p></td></tr>
-<tr valign="top">
+<tr style="vertical-align:top">
 <td>
 <p><font size="2">Red Hat Linux 7.0</font></p></td>
 <td>
@@ -152,7 +152,7 @@
 <p><font size="2">GCC 3.0</font></p></td>
 <td>
 <p><font size="2">Dr. Alexander Zimmermann &lt;Alexander.Zimmermann@fmi.uni-passau.de&gt;</font></p></td></tr>
-<tr valign="top">
+<tr style="vertical-align:top">
 <td>
 <p><font size="2">SGI IRIX 6.2, 6.5</font></p></td>
 <td>
@@ -179,7 +179,7 @@
 <p><font size="2">Sun Forte CC 5.3</font></p></td>
 <td>
 <p><font size="2">Albert Chin-A-Young &lt;china@thewrittenword.com&gt;</font></p></td></tr>
-<tr valign="top">
+<tr style="vertical-align:top">
 <td>
 <p><font size="2">HP-UX 11.00</font></p></td>
 <td>
@@ -188,7 +188,7 @@
 <p><font size="2">HP-UX aCC A.03.30</font></p></td>
 <td>
 <p><font size="2">Albert Chin-A-Young &lt;china@thewrittenword.com&gt;</font></p></td></tr>
-<tr valign="top">
+<tr style="vertical-align:top">
 <td>
 <p><font size="2">Mac OS 9</font></p></td>
 <td>
@@ -221,38 +221,38 @@
 specifies additional options to the configure script. The following table shows the available options.</p>
 <br />
 <p align="center" style="margin-bottom: 0cm">Environment Variables That Effect Configure</p>
-<table width="100%" border="1" cellpadding="2" cellspacing="3">
+<table style="border:1px solid; border-spacing:3px; width:100%">
 <col width="40*" />
 <col width="216*" />
 <tr>
-<td width="16%">
+<td style="width:16%">
 <p align="center"><b>Make Option Variable</b></p></td>
-<td width="84%">
+<td style="width:84%">
 <p align="center"><b>Description</b></p></td></tr>
 <tr>
-<td width="16%">
+<td style="width:16%">
 <p align="center">CXX</p></td>
-<td width="84%">
+<td style="width:84%">
 <p>Name of C++ compiler (e.g. 'CC -Xa') to use compiler 'CC -Xa'</p></td></tr>
 <tr>
-<td width="16%">
+<td style="width:16%">
 <p align="center">CXXFLAGS</p></td>
-<td width="84%">
+<td style="width:84%">
 <p>Compiler flags (e.g. '-g -O2') to compile with</p></td></tr>
 <tr>
-<td width="16%">
+<td style="width:16%">
 <p align="center">CPPFLAGS</p></td>
-<td width="84%">
+<td style="width:84%">
 <p>Include paths (-I/somedir) to look for header files</p></td></tr>
 <tr>
-<td width="16%">
+<td style="width:16%">
 <p align="center">LDFLAGS</p></td>
-<td width="84%">
+<td style="width:84%">
 <p>Library paths (-L/somedir) to look for libraries. Systems that support the notion of a library run-path may additionally require -R/somedir or '-rpath /somedir' in order to find shared libraries at run time.</p></td></tr>
 <tr>
-<td width="16%">
+<td style="width:16%">
 <p align="center">LIBS</p></td>
-<td width="84%">
+<td style="width:84%">
 <p>Extra libraries (-lsomelib) required to link</p></td></tr></table>
 <h4>Installing Linux RPMs</h4>
 <p style="margin-bottom: 0cm">Linux RPMs of ImageMagick and Magick++ can be downloaded from <a href="ftp://ftp.imagemagick.org/pub/ImageMagick/linux//">ftp://ftp.imagemagick.org/pub/ImageMagick/linux/</a>.</p>

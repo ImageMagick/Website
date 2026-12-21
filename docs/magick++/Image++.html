@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8">
     <title>Magick++ API: Working with Images</title>
     <link rel="stylesheet" href="magick.css" />
 </head>
@@ -244,7 +244,7 @@ image.read( blob);
         constructors are shown in the following table: <br />
         &#160; <br />
         &#160;
-        <table bgcolor="#ffffff" border="1" width="100%">
+        <table style="border:1px solid; width:100%; background:#ffffff">
             <caption><b>Image Constructors</b></caption>
             <tbody>
                 <tr>
@@ -367,7 +367,7 @@ image.read( blob);
                             <font size="-1">The parameters are as follows:</font> <br />
                             &#160;
                         </p>
-                        <table border="0" width="100%">
+                        <table style="border:0px solid; width:100%">
                             <tbody>
                                 <tr>
                                     <td><font size="-1">width_</font></td>
@@ -437,29 +437,29 @@ image.write("myImage.tiff");
             The operations supported by Image are shown in the following table: <br />
             &#160;
         </p>
-        <table border="1">
+        <table style="border:1px solid">
             <caption><b>Image Image Manipulation Methods</b></caption>
             <tbody>
-                <tr align="center">
+                <tr style="text-align:center">
                     <td><b>Method</b></td>
                     <td><b>Signature(s)</b></td>
                     <td><b>Description</b></td>
                 </tr>
                 <tr>
-                    <td style="text-align: center;" valign="middle">
+                    <td style="text-align: center;" style="vertical-align:middle">
                         <div style="text-align:center">
                             <a name="adaptiveThreshold"></a> <font size="-1">
                                 adaptiveThreshold<br />
                             </font>
                         </div>
                     </td>
-                    <td valign="middle">
+                    <td style="vertical-align:middle">
                         <font size="-1">
                             size_t width, size_t
                             height, size_t offset = 0<br />
                         </font>
                     </td>
-                    <td valign="top">
+                    <td style="vertical-align:top">
                         <font size="-1">
                             Apply adaptive thresholding to
                             the image. Adaptive thresholding is useful if the ideal threshold level
@@ -754,17 +754,17 @@ image.write("myImage.tiff");
                     </td>
                 </tr>
                 <tr>
-                    <td style="text-align: center;" valign="middle">
+                    <td style="text-align: center;" style="vertical-align:middle">
                         <font size="-1">
                             <a name="compare"></a> compare<br />
                         </font>
                     </td>
-                    <td valign="middle">
+                    <td style="vertical-align:middle">
                         <font size="-1">
                             const Image &amp;reference_<br />
                         </font>
                     </td>
-                    <td valign="top">
+                    <td style="vertical-align:top">
                         <font size="-1">
                             Compare current image with
                             another image. Sets <a href="#meanErrorPerPixel">meanErrorPerPixel</a>
@@ -1282,17 +1282,17 @@ image.write("myImage.tiff");
                     </td>
                 </tr>
                 <tr>
-                    <td style="text-align: center;" valign="middle">
+                    <td style="text-align: center;" style="vertical-align:middle">
                         <font size="-1">
                             <a name="haldClut"></a> haldClut<br />
                         </font>
                     </td>
-                    <td valign="middle">
+                    <td style="vertical-align:middle">
                         <font size="-1">
                             const Image &amp;reference_<br />
                         </font>
                     </td>
-                    <td valign="top">
+                    <td style="vertical-align:top">
                         <font size="-1">apply a Hald color lookup table to the image.</font><br />
                     </td>
                 </tr>
@@ -1768,7 +1768,7 @@ image.write("myImage.tiff");
                             <font size="-1">The parameters are as follows:</font> <br />
                             &#160;
                         </p>
-                        <table border="0" width="100%">
+                        <table style="border:0px solid; width:100%">
                             <tbody>
                                 <tr>
                                     <td><font size="-1">width_</font></td>
@@ -2341,7 +2341,7 @@ image.write("myImage.tiff");
                             <font size="-1">The parameters are as follows:</font> <br />
                             &#160;
                         </p>
-                        <table border="0" width="100%">
+                        <table style="border:0px solid; width:100%">
                             <tbody>
                                 <tr>
                                     <td><font size="-1">x_</font></td>
@@ -2451,7 +2451,7 @@ image.write(filename)
         The supported image attributes and the method arguments required to
         obtain them are shown in the following table: <br />
         &#160;
-        <table border="1">
+        <table style="border:1px solid">
             <caption>Image Attributes</caption>
             <tbody>
                 <tr>
@@ -2543,13 +2543,13 @@ image.write(filename)
                             string<br />
                         </small>
                     </td>
-                    <td style="vertical-align: top;" valign="top">
+                    <td style="vertical-align: top;" style="vertical-align:top">
                         <small>
                             const
                             std::string name_<br />
                         </small>
                     </td>
-                    <td style="vertical-align: top;" valign="top">
+                    <td style="vertical-align: top;" style="vertical-align:top">
                         <small>
                             const
                             std::string name_, const std::string value_
@@ -2608,7 +2608,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">size_t</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">Base image width (before transformations)</font></td>
                 </tr>
                 <tr>
@@ -2617,7 +2617,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">string</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">Base image filename (before transformations)</font></td>
                 </tr>
                 <tr>
@@ -2626,7 +2626,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">size_t</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">Base image height (before transformations)</font></td>
                 </tr>
                 <tr>
@@ -2644,10 +2644,10 @@ image.write(filename)
                     <td><font size="-1">Image border color</font></td>
                 </tr>
                 <tr>
-                    <td style="vertical-align: middle;" valign="middle"><small><a name="boundingBox"></a>boundingBox<br /> </small></td>
+                    <td style="vertical-align: middle;" style="vertical-align:middle"><small><a name="boundingBox"></a>boundingBox<br /> </small></td>
                     <td><font size="-1">Geometry</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td>
                         <font size="-1">
                             Return smallest bounding box enclosing
@@ -2679,7 +2679,7 @@ image.write(filename)
                 <tr>
                     <td><a name="cacheThreshold"></a> <font size="-1">cacheThreshold</font></td>
                     <td><font size="-1">size_t</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">const size_t</font></td>
                     <td>
                         <font size="-1">
@@ -2691,18 +2691,18 @@ image.write(filename)
                     </td>
                 </tr>
                 <tr>
-                    <td style="vertical-align: middle;" valign="middle">
+                    <td style="vertical-align: middle;" style="vertical-align:middle">
                         <small>
                             <a name="channelDepth"></a>channelDepth<br />
                         </small>
                     </td>
-                    <td style="vertical-align: middle;" valign="middle">
+                    <td style="vertical-align: middle;" style="vertical-align:middle">
                         <small>
                             size_t
                             <br />
                         </small>
                     </td>
-                    <td style="vertical-align: middle;" valign="middle">
+                    <td style="vertical-align: middle;" style="vertical-align:middle">
                         <small>
                             const
                             ChannelType channel_<br />
@@ -2733,9 +2733,9 @@ image.write(filename)
                     </td>
                 </tr>
                 <tr>
-                    <td style="vertical-align: middle;" valign="middle"><small><a name="channels"></a>channels<br /> </small></td>
+                    <td style="vertical-align: middle;" style="vertical-align:middle"><small><a name="channels"></a>channels<br /> </small></td>
                     <td><font size="-1">size_t</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">const size_t</font></td>
                     <td><font size="-1">NUmber of pixel channels.</font></td>
                 </tr>
@@ -2883,29 +2883,29 @@ image.write(filename)
                     <td><font size="-1">Color at colormap index.</font></td>
                 </tr>
                 <tr>
-                    <td valign="middle">
+                    <td style="vertical-align:middle">
                         <div style="text-align:center">
                             <a name="colorMapSize"></a> <font size="-1">
                                 colorMapSize<br />
                             </font>
                         </div>
                     </td>
-                    <td valign="middle">
+                    <td style="vertical-align:middle">
                         <font size="-1">
                             size_t<br />
                         </font>
                     </td>
-                    <td valign="middle">
+                    <td style="vertical-align:middle">
                         <font size="-1">
                             void<br />
                         </font>
                     </td>
-                    <td valign="middle">
+                    <td style="vertical-align:middle">
                         <font size="-1">
                             size_t entries_<br />
                         </font>
                     </td>
-                    <td valign="middle">
+                    <td style="vertical-align:middle">
                         <font size="-1">
                             Number of entries in the
                             colormap. Setting the colormap size may extend or truncate the
@@ -2949,7 +2949,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">size_t</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">Image width</font></td>
                 </tr>
                 <tr>
@@ -2958,7 +2958,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">string</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">Image comment</font></td>
                 </tr>
                 <tr>
@@ -3205,7 +3205,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">off_t</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">Number of bytes of the image on disk</font></td>
                 </tr>
                 <tr>
@@ -3306,7 +3306,7 @@ image.write(filename)
                             const std::string &amp;text_, <a href="TypeMetric.html">TypeMetric</a> *metrics
                         </font>
                     </td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td>
                         <font size="-1">
                             Update metrics with font type metrics using
@@ -3320,7 +3320,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">string</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">Long form image format description.</font></td>
                 </tr>
                 <tr>
@@ -3329,7 +3329,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">double (typical range 0.8 to 2.3)</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td>
                         <font size="-1">
                             Gamma level of the image. The same color
@@ -3346,7 +3346,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1"><a href="Geometry.html">Geometry</a> </font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">Preferred size of the image when encoding.</font></td>
                 </tr>
                 <tr>
@@ -3511,7 +3511,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">double</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td>
                         <font size="-1">
                             The mean error per pixel computed when an
@@ -3579,7 +3579,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1"><a href="Geometry.html">Geometry</a> </font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td>
                         <font size="-1">
                             Tile size and offset within an image montage.
@@ -3597,7 +3597,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">double</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td>
                         <font size="-1">
                             The normalized max error per pixel computed
@@ -3616,7 +3616,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">double</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td>
                         <font size="-1">
                             The normalized mean error per pixel computed
@@ -3659,7 +3659,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">size_t</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td>
                         <font size="-1">The number of runlength-encoded packets in</font>
                         <br />
@@ -3672,7 +3672,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">size_t</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">The number of bytes in each pixel packet</font></td>
                 </tr>
                 <tr>
@@ -3726,24 +3726,24 @@ image.write(filename)
                     <td><font size="-1">Get/set pixel color at location x &amp; y.</font></td>
                 </tr>
                 <tr>
-                    <td valign="top">
+                    <td style="vertical-align:top">
                         <div style="text-align:center">
                             <a name="profile"></a> <small>profile</small><br />
                         </div>
                     </td>
-                    <td valign="top">
+                    <td style="vertical-align:top">
                         <a href="Blob.html">
                             <small> Blob</small><small>
                                 <br />
                             </small>
                         </a>
                     </td>
-                    <td valign="top">
+                    <td style="vertical-align:top">
                         <small>const std::string name_</small><small>
                             <br />
                         </small>
                     </td>
-                    <td valign="top">
+                    <td style="vertical-align:top">
                         <small>
                             const std::string name_, const Blob
                             &amp;colorProfile_
@@ -3751,7 +3751,7 @@ image.write(filename)
                             <br />
                         </small>
                     </td>
-                    <td valign="top">
+                    <td style="vertical-align:top">
                         <small>Get/set/remove </small><small>
                             a named
                             profile
@@ -3915,7 +3915,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">size_t</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">The number of pixel rows in the image</font></td>
                 </tr>
                 <tr>
@@ -3933,7 +3933,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">string</font></td>
                     <td><font size="-1">bool force_ = false</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td>
                         <font size="-1">
                             Image MD5 signature. Set force_ to 'true' to
@@ -4121,27 +4121,27 @@ image.write(filename)
                     <td><font size="-1">Number of images relative to the base image</font></td>
                 </tr>
                 <tr>
-                    <td valign="middle">
+                    <td style="vertical-align:middle">
                         <div style="text-align:center">
                             <a name="textEncoding"></a> <small>textEncoding</small><br />
                         </div>
                     </td>
-                    <td valign="middle">
+                    <td style="vertical-align:middle">
                         <small>string</small><small>
                             <br />
                         </small>
                     </td>
-                    <td valign="middle">
+                    <td style="vertical-align:middle">
                         <small>void</small><small>
                             <br />
                         </small>
                     </td>
-                    <td valign="middle">
+                    <td style="vertical-align:middle">
                         <small>const std::string &amp;encoding_</small><small>
                             <br />
                         </small>
                     </td>
-                    <td valign="top">
+                    <td style="vertical-align:top">
                         <small>
                             Specify the code set to use for text
                             annotations. The only character encoding which may be specified at
@@ -4171,7 +4171,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">size_t</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">Number of colors in the image</font></td>
                 </tr>
                 <tr>
@@ -4184,7 +4184,7 @@ image.write(filename)
                         </font>
                     </td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#ffffff">
+                    <td style="background:#ffffff">
                         <font size="-1">
                             <a href="Enumerations.html#ImageType">ImageType</a>
                         </font>
@@ -4251,7 +4251,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">double</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">x resolution of the image</font></td>
                 </tr>
                 <tr>
@@ -4260,7 +4260,7 @@ image.write(filename)
                     </td>
                     <td><font size="-1">double</font></td>
                     <td><font size="-1">void</font></td>
-                    <td bgcolor="#666666"><font size="-1">&#160;</font></td>
+                    <td style="background:#666666"><font size="-1">&#160;</font></td>
                     <td><font size="-1">y resolution of the image</font></td>
                 </tr>
             </tbody>
@@ -4338,7 +4338,7 @@ image.write("horse.png");
             The image cache supports the following methods: <br />
             &#160;
         </p>
-        <table border="1" width="100%">
+        <table style="border:1px solid; width:100%">
             <caption>Image Cache Methods</caption>
             <tbody>
                 <tr>

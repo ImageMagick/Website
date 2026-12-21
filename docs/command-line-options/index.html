@@ -1810,101 +1810,101 @@ for CMYKA (or RGBA with offsets).  The matrix is similar to
 <div style="max-height:75svh; overflow-y:auto; overflow-x:hidden;">
 <table class="table table-sm table-hover table-striped">
         <caption>Conversion of RGB to Other Color Spaces</caption>
-        <tr><th valign="middle">CMY</th></tr>
-        <tr><td valign="middle">C=<var>QuantumRange</var>−R</td></tr>
-        <tr><td valign="middle">M=<var>QuantumRange</var>−G</td></tr>
-        <tr><td valign="middle">Y=<var>QuantumRange</var>−B</td></tr>
-        <tr><th valign="middle">CMYK — starts with CMY from above</th></tr>
-        <tr><td valign="middle">K=min(C,Y,M)</td></tr>
-        <tr><td valign="middle">C=<var>QuantumRange</var>*(C−K)/(<var>QuantumRange</var>−K)</td></tr>
-        <tr><td valign="middle">M=<var>QuantumRange</var>*(M−K)/(<var>QuantumRange</var>−K)</td></tr>
-        <tr><td valign="middle">Y=<var>QuantumRange</var>*(Y−K)/(<var>QuantumRange</var>−K)</td></tr>
+        <tr><th style="vertical-align:middle">CMY</th></tr>
+        <tr><td style="vertical-align:middle">C=<var>QuantumRange</var>−R</td></tr>
+        <tr><td style="vertical-align:middle">M=<var>QuantumRange</var>−G</td></tr>
+        <tr><td style="vertical-align:middle">Y=<var>QuantumRange</var>−B</td></tr>
+        <tr><th style="vertical-align:middle">CMYK — starts with CMY from above</th></tr>
+        <tr><td style="vertical-align:middle">K=min(C,Y,M)</td></tr>
+        <tr><td style="vertical-align:middle">C=<var>QuantumRange</var>*(C−K)/(<var>QuantumRange</var>−K)</td></tr>
+        <tr><td style="vertical-align:middle">M=<var>QuantumRange</var>*(M−K)/(<var>QuantumRange</var>−K)</td></tr>
+        <tr><td style="vertical-align:middle">Y=<var>QuantumRange</var>*(Y−K)/(<var>QuantumRange</var>−K)</td></tr>
 
-        <tr><th valign="middle">Gray</th></tr>
-        <tr><td valign="middle">Gray = 0.212656*R+0.715158*G+0.072186*B</td></tr>
+        <tr><th style="vertical-align:middle">Gray</th></tr>
+        <tr><td style="vertical-align:middle">Gray = 0.212656*R+0.715158*G+0.072186*B</td></tr>
 
-        <tr><th valign="middle">HSB — Hue, Saturation, Brightness; like a cone peak downward</th></tr>
-        <tr><td valign="middle">H=angle around perimeter (0 to 360 deg); H=0 is red; increasing angles toward green</td></tr>
-        <tr><td valign="middle">S=distance from axis outward</td></tr>
-        <tr><td valign="middle">B=distance along axis from bottom upward; B=max(R,G,B); <var>intensity-like</var></td></tr>
+        <tr><th style="vertical-align:middle">HSB — Hue, Saturation, Brightness; like a cone peak downward</th></tr>
+        <tr><td style="vertical-align:middle">H=angle around perimeter (0 to 360 deg); H=0 is red; increasing angles toward green</td></tr>
+        <tr><td style="vertical-align:middle">S=distance from axis outward</td></tr>
+        <tr><td style="vertical-align:middle">B=distance along axis from bottom upward; B=max(R,G,B); <var>intensity-like</var></td></tr>
 
-        <tr><th valign="middle">HSL — Hue, Saturation, Lightness; like a double cone end-to-end with peaks at very top and bottom</th></tr>
-        <tr><td valign="middle">H=angle around perimeter (0 to 360 deg); H=0 is red; increasing angles toward green</td></tr>
-        <tr><td valign="middle">S=distance from axis outward</td></tr>
-        <tr><td valign="middle">L=distance along axis from bottom upward; L=0.5*max(R,G,B) + 0.5*min(R,G,B); <var>intensity-like</var></td></tr>
+        <tr><th style="vertical-align:middle">HSL — Hue, Saturation, Lightness; like a double cone end-to-end with peaks at very top and bottom</th></tr>
+        <tr><td style="vertical-align:middle">H=angle around perimeter (0 to 360 deg); H=0 is red; increasing angles toward green</td></tr>
+        <tr><td style="vertical-align:middle">S=distance from axis outward</td></tr>
+        <tr><td style="vertical-align:middle">L=distance along axis from bottom upward; L=0.5*max(R,G,B) + 0.5*min(R,G,B); <var>intensity-like</var></td></tr>
 
-        <tr><th valign="middle">HWB — Hue, Whiteness, Blackness</th></tr>
-        <tr><td valign="middle">Hue (complicated equation)</td></tr>
-        <tr><td valign="middle">Whiteness (complicated equation)</td></tr>
-        <tr><td valign="middle">Blackness (complicated equation)</td></tr>
+        <tr><th style="vertical-align:middle">HWB — Hue, Whiteness, Blackness</th></tr>
+        <tr><td style="vertical-align:middle">Hue (complicated equation)</td></tr>
+        <tr><td style="vertical-align:middle">Whiteness (complicated equation)</td></tr>
+        <tr><td style="vertical-align:middle">Blackness (complicated equation)</td></tr>
 
-        <tr><th valign="middle">LAB</th></tr>
-        <tr><td valign="middle">L (complicated equation relating X,Y,Z)</td></tr>
-        <tr><td valign="middle">A (complicated equation relating X,Y,Z)</td></tr>
-        <tr><td valign="middle">B (complicated equation relating X,Y,Z)</td></tr>
-        <tr><th valign="middle">LinearGray</th></tr>
-        <tr><td valign="middle">LinearGray = 0.298839*R+0.586811*G+0.114350*B</td></tr>
+        <tr><th style="vertical-align:middle">LAB</th></tr>
+        <tr><td style="vertical-align:middle">L (complicated equation relating X,Y,Z)</td></tr>
+        <tr><td style="vertical-align:middle">A (complicated equation relating X,Y,Z)</td></tr>
+        <tr><td style="vertical-align:middle">B (complicated equation relating X,Y,Z)</td></tr>
+        <tr><th style="vertical-align:middle">LinearGray</th></tr>
+        <tr><td style="vertical-align:middle">LinearGray = 0.298839*R+0.586811*G+0.114350*B</td></tr>
 
-        <tr><th valign="middle">LOG</th></tr>
-        <tr><td valign="middle">I1 (complicated equation involving logarithm of R)</td></tr>
-        <tr><td valign="middle">I2 (complicated equation involving logarithm of G)</td></tr>
-        <tr><td valign="middle">I3 (complicated equation involving logarithm of B)</td></tr>
+        <tr><th style="vertical-align:middle">LOG</th></tr>
+        <tr><td style="vertical-align:middle">I1 (complicated equation involving logarithm of R)</td></tr>
+        <tr><td style="vertical-align:middle">I2 (complicated equation involving logarithm of G)</td></tr>
+        <tr><td style="vertical-align:middle">I3 (complicated equation involving logarithm of B)</td></tr>
 
-        <tr><th valign="middle">OHTA — approximates principal components transformation</th></tr>
-        <tr><td valign="middle">I1=0.33333*R+0.33334*G+0.33333*B; <var>intensity-like</var></td></tr>
-        <tr><td valign="middle">I2=(0.50000*R+0.00000*G−0.50000*B)*(<var>QuantumRange</var>+1)/2</td></tr>
-        <tr><td valign="middle">I3=(−0.25000*R+0.50000*G−0.25000*B)*(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><th style="vertical-align:middle">OHTA — approximates principal components transformation</th></tr>
+        <tr><td style="vertical-align:middle">I1=0.33333*R+0.33334*G+0.33333*B; <var>intensity-like</var></td></tr>
+        <tr><td style="vertical-align:middle">I2=(0.50000*R+0.00000*G−0.50000*B)*(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><td style="vertical-align:middle">I3=(−0.25000*R+0.50000*G−0.25000*B)*(<var>QuantumRange</var>+1)/2</td></tr>
 
-        <tr><th valign="middle">Rec601Luma</th></tr>
-        <tr><td valign="middle">Gray = 0.298839*R+0.586811*G+0.114350*B</td></tr>
+        <tr><th style="vertical-align:middle">Rec601Luma</th></tr>
+        <tr><td style="vertical-align:middle">Gray = 0.298839*R+0.586811*G+0.114350*B</td></tr>
 
-        <tr><th valign="middle">Rec601YCbCr</th></tr>
-        <tr><td valign="middle">Y=0.2988390*R+0.5868110*G+0.1143500*B; <var>intensity-like</var></td></tr>
-        <tr><td valign="middle">Cb=(−0.168736*R-0.331264*G+0.500000*B)*(<var>QuantumRange</var>+1)/2</td></tr>
-        <tr><td valign="middle">Cr=(0.500000*R−0.418688*G−0.081312*B)*(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><th style="vertical-align:middle">Rec601YCbCr</th></tr>
+        <tr><td style="vertical-align:middle">Y=0.2988390*R+0.5868110*G+0.1143500*B; <var>intensity-like</var></td></tr>
+        <tr><td style="vertical-align:middle">Cb=(−0.168736*R-0.331264*G+0.500000*B)*(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><td style="vertical-align:middle">Cr=(0.500000*R−0.418688*G−0.081312*B)*(<var>QuantumRange</var>+1)/2</td></tr>
 
-        <tr><th valign="middle">Rec709Luma</th></tr>
-        <tr><td valign="middle">Gray=0.212656*R+0.715158*G+0.072186*B</td></tr>
+        <tr><th style="vertical-align:middle">Rec709Luma</th></tr>
+        <tr><td style="vertical-align:middle">Gray=0.212656*R+0.715158*G+0.072186*B</td></tr>
 
-        <tr><th valign="middle">Rec709YCbCr</th></tr>
-        <tr><td valign="middle">Y=0.212656*R+0.715158*G+0.072186*B; <var>intensity-like</var></td></tr>
-        <tr><td valign="middle">Cb=(−0.114572*R−0.385428*G+0.500000*B)+(<var>QuantumRange</var>+1)/2</td></tr>
-        <tr><td valign="middle">Cr=(0.500000*R−0.454153*G−0.045847*B)+(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><th style="vertical-align:middle">Rec709YCbCr</th></tr>
+        <tr><td style="vertical-align:middle">Y=0.212656*R+0.715158*G+0.072186*B; <var>intensity-like</var></td></tr>
+        <tr><td style="vertical-align:middle">Cb=(−0.114572*R−0.385428*G+0.500000*B)+(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><td style="vertical-align:middle">Cr=(0.500000*R−0.454153*G−0.045847*B)+(<var>QuantumRange</var>+1)/2</td></tr>
         
-        <tr><th valign="middle">sRGB</th></tr>
-        <tr><td valign="middle">if R ≤ 0.0031307 then Rs=12.92*R else Rs=1.055 R ^ (1.0 / 2.4) - 0.055</td></tr>
-        <tr><td valign="middle">if G ≤ 0.0031307 then Gs=12.92*G else Gs=1.055 G ^ (1.0 / 2.4) - 0.055</td></tr>
-        <tr><td valign="middle">if B ≤ 0.0031307 then Bs=12.92*B else Bs=1.055 B ^ (1.0 / 2.4) - 0.055</td></tr>
+        <tr><th style="vertical-align:middle">sRGB</th></tr>
+        <tr><td style="vertical-align:middle">if R ≤ 0.0031307 then Rs=12.92*R else Rs=1.055 R ^ (1.0 / 2.4) - 0.055</td></tr>
+        <tr><td style="vertical-align:middle">if G ≤ 0.0031307 then Gs=12.92*G else Gs=1.055 G ^ (1.0 / 2.4) - 0.055</td></tr>
+        <tr><td style="vertical-align:middle">if B ≤ 0.0031307 then Bs=12.92*B else Bs=1.055 B ^ (1.0 / 2.4) - 0.055</td></tr>
 
-        <tr><th valign="middle">XYZ</th></tr>
-        <tr><td valign="middle">X=0.4124564*R+0.3575761*G+0.1804375*B</td></tr>
-        <tr><td valign="middle">Y=0.2126729*R+0.7151522*G+0.0721750*B</td></tr>
-        <tr><td valign="middle">Z=0.0193339*R+0.1191920*G+0.9503041*B</td></tr>
+        <tr><th style="vertical-align:middle">XYZ</th></tr>
+        <tr><td style="vertical-align:middle">X=0.4124564*R+0.3575761*G+0.1804375*B</td></tr>
+        <tr><td style="vertical-align:middle">Y=0.2126729*R+0.7151522*G+0.0721750*B</td></tr>
+        <tr><td style="vertical-align:middle">Z=0.0193339*R+0.1191920*G+0.9503041*B</td></tr>
 
-        <tr><th valign="middle">YCC</th></tr>
-        <tr><td valign="middle">Y=(0.298839*R+0.586811*G+0.114350*B) (with complicated scaling); <var>intensity-like</var></td></tr>
-        <tr><td valign="middle">C1=(−0.298839*R−0.586811*G+0.88600*B) (with complicated scaling)</td></tr>
-        <tr><td valign="middle">C2=(0.70100*R−0.586811*G−0.114350*B) (with complicated scaling)</td></tr>
+        <tr><th style="vertical-align:middle">YCC</th></tr>
+        <tr><td style="vertical-align:middle">Y=(0.298839*R+0.586811*G+0.114350*B) (with complicated scaling); <var>intensity-like</var></td></tr>
+        <tr><td style="vertical-align:middle">C1=(−0.298839*R−0.586811*G+0.88600*B) (with complicated scaling)</td></tr>
+        <tr><td style="vertical-align:middle">C2=(0.70100*R−0.586811*G−0.114350*B) (with complicated scaling)</td></tr>
 
-        <tr><th valign="middle">YCbCr</th></tr>
-        <tr><td valign="middle">Y=0.2988390*R+0.5868110*G+0.1143500*B; <var>intensity-like</var></td></tr>
-        <tr><td valign="middle">Cb=(−0.168736*R−0.331264*G+0.500000*B)*(<var>QuantumRange</var>+1)/2</td></tr>
-        <tr><td valign="middle">Cr=(0.500000*R−0.418688*G−0.081312*B)*(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><th style="vertical-align:middle">YCbCr</th></tr>
+        <tr><td style="vertical-align:middle">Y=0.2988390*R+0.5868110*G+0.1143500*B; <var>intensity-like</var></td></tr>
+        <tr><td style="vertical-align:middle">Cb=(−0.168736*R−0.331264*G+0.500000*B)*(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><td style="vertical-align:middle">Cr=(0.500000*R−0.418688*G−0.081312*B)*(<var>QuantumRange</var>+1)/2</td></tr>
 
-        <tr><th valign="middle">YIQ</th></tr>
-        <tr><td valign="middle">Y=0.298839*R+0.586811*G+0.114350*B; <var>intensity-like</var></td></tr>
-        <tr><td valign="middle">I=(0.59600*R−0.27400*G−0.32200*B)*(<var>QuantumRange</var>+1)/2</td></tr>
-        <tr><td valign="middle">Q=(0.21100*R−0.52300*G+0.31200*B)*(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><th style="vertical-align:middle">YIQ</th></tr>
+        <tr><td style="vertical-align:middle">Y=0.298839*R+0.586811*G+0.114350*B; <var>intensity-like</var></td></tr>
+        <tr><td style="vertical-align:middle">I=(0.59600*R−0.27400*G−0.32200*B)*(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><td style="vertical-align:middle">Q=(0.21100*R−0.52300*G+0.31200*B)*(<var>QuantumRange</var>+1)/2</td></tr>
 
-        <tr><th valign="middle">YPbPr</th></tr>
-        <tr><td valign="middle">Y=0.2988390*R+0.5868110*G+0.1143500*B; <var>intensity-like</var></td></tr>
-        <tr><td valign="middle">Pb=(−0.168736*R−0.331264*G+0.500000*B)*(<var>QuantumRange</var>+1)/2</td></tr>
-        <tr><td valign="middle">Pr=(0.500000*R−0.418688*G−0.081312*B)*(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><th style="vertical-align:middle">YPbPr</th></tr>
+        <tr><td style="vertical-align:middle">Y=0.2988390*R+0.5868110*G+0.1143500*B; <var>intensity-like</var></td></tr>
+        <tr><td style="vertical-align:middle">Pb=(−0.168736*R−0.331264*G+0.500000*B)*(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><td style="vertical-align:middle">Pr=(0.500000*R−0.418688*G−0.081312*B)*(<var>QuantumRange</var>+1)/2</td></tr>
 
-        <tr><th valign="middle">YUV</th></tr>
-        <tr><td valign="middle">Y=0.298839*R+0.586811*G+0.114350*B; <var>intensity-like</var></td></tr>
-        <tr><td valign="middle">U=(−0.14740*R−0.28950*G+0.43690*B)*(<var>QuantumRange</var>+1)/2</td></tr>
-        <tr><td valign="middle">V=(0.61500*R−0.51500*G−0.10000*B)*(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><th style="vertical-align:middle">YUV</th></tr>
+        <tr><td style="vertical-align:middle">Y=0.298839*R+0.586811*G+0.114350*B; <var>intensity-like</var></td></tr>
+        <tr><td style="vertical-align:middle">U=(−0.14740*R−0.28950*G+0.43690*B)*(<var>QuantumRange</var>+1)/2</td></tr>
+        <tr><td style="vertical-align:middle">V=(0.61500*R−0.51500*G−0.10000*B)*(<var>QuantumRange</var>+1)/2</td></tr>
 </table>
 </div>
 
