@@ -2,9 +2,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta charset="utf-8">
 <title>Magick++ API: STL Templates</title>
-<link rel="stylesheet" href="magick.css" type="text/css" />
+<link rel="stylesheet" href="magick.css" />
 </head>
 <body>
 <div class="doc-section">
@@ -71,7 +71,7 @@ int main(int argc,char **argv)
 <p>The available Magick++ specific STL algorithms for operating on
 sequences of image frames are shown in the following table: <br />
 &#160;
-<ul><table border="1" width="100%">
+<ul><table style="border:1px solid; width:100%">
   <caption><b>Magick++ STL Algorithms For Image Sequences</b></caption> <tbody>
     <tr>
       <td>
@@ -376,23 +376,23 @@ available compatible with each synonymous  method in the Image class. </p>
 <p>The unary function objects that Magick++ provides to support
 manipulating images are shown in the following table: <br />
 &#160;
-<ul><table border="1">
+<ul><table style="border:1px solid">
   <caption><b>Magick++ Unary Function Objects For Image Manipulation</b></caption> <tbody>
-    <tr align="center">
+    <tr style="text-align:center">
       <td><b>Function Object</b></td>
       <td><b>Constructor Signatures(s)</b></td>
       <td><b>Description</b></td>
     </tr>
     <tr>
-      <td valign="middle">
+      <td style="vertical-align:middle">
       <div align="center"><a name="adaptiveThresholdImage"></a> <font
  size="-1">adaptiveThresholdImage</font><br />
       </div>
       </td>
-      <td valign="middle"><font size="-1">size_t width, size_t
+      <td style="vertical-align:middle"><font size="-1">size_t width, size_t
 height, unsigned offset = 0</font><br />
       </td>
-      <td valign="top"><font size="-1">Apply adaptive thresholding to
+      <td style="vertical-align:top"><font size="-1">Apply adaptive thresholding to
 the image. Adaptive thresholding is useful if the ideal threshold level
 is not known in advance, or if the illumination gradient is not constant
 across the image. Adaptive thresholding works by evaluating the mean
@@ -1166,7 +1166,7 @@ writeImages( images.begin(), images.end(), "animation.gif" );
 </pre>
 <p>The available function objects for setting image attributes are <br />
 &#160;
-<ul><table border="1">
+<ul><table style="border:1px solid">
   <caption style="font-weight: bold;">Image Attributes</caption> <tbody>
     <tr>
       <td>

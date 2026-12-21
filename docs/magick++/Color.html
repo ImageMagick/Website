@@ -2,9 +2,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta charset="utf-8">
 <title>Magick++ API: Working with Color</title>
-<link rel="stylesheet" href="magick.css" type="text/css" />
+<link rel="stylesheet" href="magick.css" />
 </head>
 <body>
 <div class="doc-section">
@@ -19,37 +19,37 @@ The base type used to represent color samples in ImageMagick is the Quantum type
 Quantum is the internal representation of a pixel in ImageMagick. ImageMagick may be compiled to support 32, 64, or 128 bit pixels of type Quantum. This is controlled by the value of the QuantumDepth define. The default is 32 bit pixels (QuantumDepth=8), which provides the best performance and the least resource consumption. If additional color precision or range is desired, then ImageMagick may be compiled with QuantumDepth=16 or QuantumDepth=32. The following table shows the relationship between QuantumDepth, the type of Quantum, and the overall Quantum size.
 <p align="center" style="margin-bottom: 0cm"><b>Effect Of QuantumDepth Values</b></p>
 <center>
-<table width="361" border="1" cellpadding="2" cellspacing="3">
+<table style="border:1px solid; border-spacing:3px; width:361px">
 <col width="102" />
 <col width="121" />
 <col width="111" />
 <tr>
-<td width="102">
+<td style="width:102px">
 <p align="center"><b>QuantumDepth</b></p></td>
-<td width="121">
+<td style="width:121px">
 <p align="center"><b>Quantum Typedef</b></p></td>
-<td width="111">
+<td style="width:111px">
 <p align="center"><b>Quantum Size</b></p></td></tr>
 <tr>
-<td width="102">
+<td style="width:102px">
 <p align="center">8</p></td>
-<td width="121">
+<td style="width:121px">
 <p align="center">unsigned char</p></td>
-<td width="111">
+<td style="width:111px">
 <p align="center">32 bits</p></td></tr>
 <tr>
-<td width="102">
+<td style="width:102px">
 <p align="center">16</p></td>
-<td width="121">
+<td style="width:121px">
 <p align="center">unsigned short</p></td>
-<td width="111">
+<td style="width:111px">
 <p align="center">64 bits</p></td></tr>
 <tr>
-<td width="102">
+<td style="width:102px">
 <p align="center">32</p></td>
-<td width="121">
+<td style="width:121px">
 <p align="center">unsigned int</p></td>
-<td width="111">
+<td style="width:111px">
 <p align="center">128 bits</p></td></tr>
 </table></center>
 <h3><a name="Color"></a>Color Class</h3>
@@ -118,28 +118,28 @@ class Color
 };
 </div>
 <p align="center" style="margin-bottom: 0cm"><b>Color Derived Classes</b></p>
-<table width="90%" border="1" cellpadding="2" cellspacing="3">
+<table style="border:1px solid; border-spacing:3px; width:90%">
 <col width="29*" />
 <col width="227*" />
 <tr>
-<td width="12%">
+<td style="width:12%">
 <p><a href="#ColorRGB">ColorRGB</a></p></td>
-<td width="88%">
+<td style="width:88%">
 <p>Representation of RGB color with red, green, and blue specified as ratios (0 to 1)</p></td></tr>
 <tr>
-<td width="12%">
+<td style="width:12%">
 <p><a href="#ColorGray">ColorGray</a></p></td>
-<td width="88%">
+<td style="width:88%">
 <p>Representation of <span lang="en-US">grayscale</span> sRGB color (equal parts red, green, and blue) specified as a ratio (0 to 1)</p></td></tr>
 <tr>
-<td width="12%">
+<td style="width:12%">
 <p><a href="#ColorMono">ColorMono</a></p></td>
-<td width="88%">
+<td style="width:88%">
 <p>Representation of a black/white color (true/false)</p></td></tr>
 <tr>
-<td width="12%">
+<td style="width:12%">
 <p><a href="#ColorYUV">ColorYUV</a></p></td>
-<td width="88%">
+<td style="width:88%">
 <p>Representation of a color in the YUV <span lang="en-US">colorspace</span></p></td></tr></table>
 <h3><a name="ColorRGB"></a>ColorRGB</h3>
 <p>Representation of an sRGB color. All color arguments have a valid range of 0.0 - 1.0.</p>
