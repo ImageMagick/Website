@@ -8,6 +8,7 @@ topic: "Tools"
   <div class="card im-card p-3 mb-4 bg-body-tertiary border-0">
     <p class="text-center mb-0 small fw-medium">
       <a href="#policy" class="text-decoration-none">Security Policy</a> • 
+      <a href="#precedence" class="text-decoration-none">Policy Precedence</a> • 
       <a href="#environment" class="text-decoration-none">Environment Selection</a> • 
       <a href="#example" class="text-decoration-none">Example Policy</a> • 
       <a href="#discussion" class="text-decoration-none">Discussion</a> • 
@@ -19,7 +20,7 @@ topic: "Tools"
   <!-- Intro Alert -->
   <div class="alert alert-warning border-0 shadow-sm mb-4" role="alert" id="policy">
     <h4 class="alert-heading h5 fw-bold mb-2"><i class="bi bi-shield-lock-fill me-2"></i>ImageMagick Security Policy</h4>
-    <p class="mb-0 small">Establish a security policy tailored to your environment before deploying ImageMagick. ImageMagick operates on an <strong>"everything allowed unless denied"</strong> model, where the <em>last matching policy wins</em>. Place broad deny rules first, followed by specific exceptions, and review rule ordering carefully to prevent unintended authorizations.</p>
+    <p class="mb-0 small">Establish a security policy tailored to your environment before deploying ImageMagick. ImageMagick operates on an <strong>"everything allowed unless denied"</strong> model, where the <em>last matching policy wins</em>. Place broad deny rules first, followed by specific exceptions, and review rule ordering carefully to prevent unintended authorizations. A per-user policy can tighten the system policy, but never loosen it; see <a href="#precedence" class="alert-link">Policy Precedence</a>.</p>
   </div>
   <p class="lead text-body">ImageMagick is intentionally open by default, a design choice optimized for controlled, sandboxed environments like Docker containers and isolated application pipelines.</p>
   <p>Security involves balancing protection against potential vulnerabilities with practical operational needs. ImageMagick's security policy acts as the control point between strict lockdown and convenience, letting you dictate which features, coders, and operations are permitted.</p>
@@ -31,8 +32,26 @@ topic: "Tools"
     <li class="d-flex align-items-start gap-2"><i class="bi bi-check-circle-fill text-success mt-1"></i><span><strong>Tailor defenses</strong> to your specific threat model rather than relying on a rigid, one-size-fits-all setup.</span></li>
   </ul>
   <p>Because ImageMagick ships in an open state for easy integration into containers and automated build pipelines, administrators must tighten policies to match production requirements. <strong class="text-warning-emphasis bg-warning-subtle px-1 rounded">The more untrusted input your application handles, the more restrictive your policy must be.</strong></p>
-  <p>Policies are evaluated using a "last matching policy wins" model. For filesystem paths, ImageMagick evaluates canonical (fully resolved) paths and enforces canonical denies to block bypass attempts via symlinks, alternate representations, or path traversal tricks.</p>
- <p>"Last matching policy wins" applies within a single level of trust. A per-user <code>policy.xml</code> (e.g. <code>$HOME/.config/ImageMagick/policy.xml</code>), or a policy set by a program with <code>SetMagickSecurityPolicy()</code>, can only <em>tighten</em> the system policy: it can deny additional rights or lower a limit, but it cannot grant a right the system policy denies, raise a limit the system policy sets, or replace any other value the system policy defines. To relax the system policy, edit the system <code>policy.xml</code>.</p>
+  <hr class="my-4 text-muted opacity-25">
+  <h2 class="h4 fw-bold mt-4 mb-3" id="precedence"><i class="bi bi-layers me-2 text-primary"></i>Policy Precedence: System and Per-User Policies</h2>
+  <p>Within a single level of trust, such as the system <code>policy.xml</code>, policies are evaluated using a "last matching policy wins" model. For filesystem paths, ImageMagick evaluates canonical (fully resolved) paths and enforces canonical denies to block bypass attempts via symlinks, alternate representations, or path traversal tricks.</p>
+  <p>"Last matching policy wins" does not let a less trusted policy override the system policy. A per-user <code>policy.xml</code> (e.g. <code>$HOME/.config/ImageMagick/policy.xml</code>), or a policy set by a program with <code>SetMagickSecurityPolicy()</code>, can only <em>tighten</em> the system policy:</p>
+  <ul>
+    <li><strong>It can</strong> deny additional rights or lower a limit.</li>
+    <li><strong>It cannot</strong> grant a right the system policy denies, raise a limit the system policy sets, or replace any other value the system policy defines.</li>
+  </ul>
+  <p>For example, suppose the system policy disables all delegates and limits memory to 512MiB:</p>
+  <div class="card terminal-card mb-3">
+    <div class="p-3 bg-body font-mono small">
+      &lt;policy domain="delegate" rights="none" pattern="*"/&gt;<br>
+      &lt;policy domain="resource" name="memory" value="512MiB"/&gt;
+    </div>
+  </div>
+  <p>A per-user policy can lower the memory limit to 256MiB. It cannot raise the limit to 1GiB, and delegates stay disabled even if it grants them <code>execute</code> rights.</p>
+  <p>To relax the system policy, edit the system <code>policy.xml</code>. In a shared or hosted environment, ask your administrator or hosting provider to make the change.</p>
+  <div class="alert alert-info border-0 shadow-sm mb-4" role="alert">
+    <p class="mb-0 small"><strong>Upgrading:</strong> Earlier releases did not enforce this rule consistently. If you relied on a per-user policy to loosen the system policy, move those settings to the system <code>policy.xml</code>.</p>
+  </div>
   <hr class="my-4 text-muted opacity-25">
   <h2 class="h4 fw-bold mt-4 mb-3" id="environment"><i class="bi bi-sliders me-2 text-primary"></i>Selecting the Right Security Policy for Your Environment</h2>
   <p>To ensure optimal security in public-facing applications, you can restrict ImageMagick exclusively to web-safe formats like GIF, JPEG, and PNG. Alternatively, you can customize limits for memory allocation, allowed read/write paths, sequence frame counts, workflow runtime, and pixel cache disk space.</p>
@@ -327,6 +346,7 @@ topic: "Tools"
       $ magick identify -list policy
     </div>
   </div>
+  <p>The <code>Path:</code> lines in the output show which policy files were loaded. If a per-user setting appears to have no effect, check whether the system policy is more restrictive.</p>
   <hr class="my-4 text-muted opacity-25">
   <h2 class="h4 fw-bold mt-4 mb-3" id="synchronize"><i class="bi bi-hdd me-2 text-primary"></i>Pixel Cache Synchronize Policy</h2>
   <p>When writing pixels to disk, ImageMagick preallocates and memory-maps files for performance. However, if disk space runs out during population, the OS may trigger a <code>SIGBUS</code> signal. Setting <code>synchronize</code> to <code>true</code> ensures data is flushed and synchronized immediately, preventing crashes and offering early error reporting:</p>
@@ -347,6 +367,7 @@ topic: "Tools"
   <ol class="list-group list-group-numbered list-group-flush mb-4">
     <li class="list-group-item bg-transparent"><strong>Use web-safe image formats:</strong> Restrict processing strictly to trusted formats like GIF, JPEG, and PNG.</li>
     <li class="list-group-item bg-transparent"><strong>Customize resource limits:</strong> Control memory, disk space, and runtime bounds to thwart denial-of-service attacks.</li>
+    <li class="list-group-item bg-transparent"><strong>Protect the system policy:</strong> On shared hosts, put mandatory restrictions in the system <code>policy.xml</code> and make sure only administrators can modify it.</li>
     <li class="list-group-item bg-transparent"><strong>Deploy sandboxing:</strong> Run ImageMagick inside isolated containers or restricted user namespaces.</li>
     <li class="list-group-item bg-transparent"><strong>Disable dangerous coders:</strong> Turn off vector graphics (MVG) and remote network fetches (HTTPS) on public instances.</li>
     <li class="list-group-item bg-transparent"><strong>Review delegates:</strong> Audit <code>delegates.xml</code> and use absolute pathnames (e.g., <code>/usr/bin/gs</code>) to prevent path hijacking.</li>
