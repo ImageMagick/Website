@@ -356,6 +356,18 @@ description: "Maximize image processing with the -define command-line option, ta
             <td class="text-body">Initialize colors with semicolon-delimited list of seed colors.</td>
           </tr>
           <tr>
+            <td class="fw-semibold text-primary">lottie:animation=<var class="text-secondary">id</var></td>
+            <td class="text-body">Render this animation of a dotLottie archive rather than its initial animation.</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold text-primary">lottie:expressions=<var class="text-secondary">true</var></td>
+            <td class="text-body">Run the scripts (expressions) embedded in a trusted dotLottie animation. They are removed by default.</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold text-primary">lottie:fps=<var class="text-secondary">value</var></td>
+            <td class="text-body">Limit the frame rate when reading a dotLottie animation. Frames are dropped, the playing time does not change.</td>
+          </tr>
+          <tr>
             <td class="fw-semibold text-primary">magick:format=<var class="text-secondary">value</var></td>
             <td class="text-body">Equivalent to <code>h:format=format</code> for C-style headers.</td>
           </tr>
