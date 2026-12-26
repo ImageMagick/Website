@@ -287,6 +287,7 @@ description: "Explore the complete ImageMagick command-line option reference, wi
           <option value="#reshape">-reshape</option>
           <option value="#resize">-resize</option>
           <option value="#respect-parentheses">-respect-parentheses</option>
+          <option value="#retinex">-retinex</option>
           <option value="#reverse">-reverse</option>
           <option value="#roll">-roll</option>
           <option value="#rotate">-rotate</option>
@@ -2251,8 +2252,6 @@ after cropping, and <var>x</var> and <var>y</var> in the
 <var>offset</var> (if present) gives the location of the top left
 corner of the cropped image with respect to the original image. To specify the
 amount to be removed, use <a href="#shave">-shave</a> instead.</p>
-
-<p>A width or height of zero, or one that is omitted, defaults to the width or height of the image's virtual canvas.</p>
 
 <p>If the <var>x</var> and <var>y</var> offsets are
 present, a single image is generated, consisting of the pixels from the
@@ -7165,6 +7164,35 @@ correction, apply the transform, then restore it like this:</p>
 <pre class="p-3 mb-2 text-body-secondary bg-body-tertiary cli"><samp>$ magick -respect-parentheses \( a.png -fill red -colorize 50% \) \( b.png -colorize 50% \) +append out.png</samp></pre>
 
 <p>In this example the second <code>-colorize</code> uses the default fill, not red. Place <code>-respect-parentheses</code> at the start of the command so it applies everywhere.</p>
+
+<div class="option-heading">
+  <h2><a class="anchor" id="retinex"></a>-retinex <var>contrast</var>{x<var>brightness</var>}{<var>%</var>}</h2>
+</div>
+
+<p class="lead">Enhance the color, contrast, and shadow detail of an image, especially a dark, hazy, or low contrast image.</p>
+
+<p>This option emulates the multiscale retinex with color restoration developed at NASA (see D. J. Jobson, Z. Rahman, and G. A. Woodell, <em>A Multiscale Retinex for Bridging the Gap Between Color Images and the Human Observation of Scenes</em>, IEEE Transactions on Image Processing, 1997). Each color channel is compared to its blurred surroundings at three scales (Gaussian sigmas of 15, 80, and 250 pixels), the color is restored, and the result is stretched to the full range of brightness.</p>
+
+<dl class="row">
+    <dt class="col-md-4">contrast</dt>
+    <dd class="col-md-8">adjusts the color contrast. Larger values increase the contrast and smaller values decrease it. 300 is a good beginning value.</dd>
+    <dt class="col-md-4">brightness</dt>
+    <dd class="col-md-8">adjusts the brightness. Larger values increase the brightness and smaller values decrease it. 100 is a good beginning value, and the default if you omit <var>brightness</var>.</dd>
+</dl>
+
+<p>Values are integers or floats greater than or equal to 0. The percent sign is optional and is ignored.</p>
+
+<p>A good beginning argument is <code>300x100</code>:</p>
+
+<pre class="p-3 mb-2 text-body-secondary bg-body-tertiary cli"><samp>$ magick butterfly.jpg -retinex 300x100 butterfly-retinex.jpg</samp></pre>
+
+<p>From there, adjust <var>contrast</var> first, then <var>brightness</var>. For example, use <code>600x100</code> for more contrast or <code>300x500</code> for a brighter image.</p>
+
+<p>Internally, <var>contrast</var> and <var>brightness</var> are the amounts of the darkest and brightest pixels to clip, in hundredths of a percent, as with <a href="#contrast-stretch">-contrast-stretch</a>. For example, <code>300x100</code> clips the darkest 3% and the brightest 1%. The image therefore does not change linearly with either value, and no values leave the image unchanged.</p>
+
+<p>Because the surroundings are measured in pixels, the same photo at a different size can give a slightly different result. Large flat areas, such as the white background of a drawing, tend toward gray.</p>
+
+<p>Also see <a href="#clahe">-clahe</a>, <a href="#contrast-stretch">-contrast-stretch</a>, <a href="#normalize">-normalize</a>, and <a href="#sigmoidal-contrast">-sigmoidal-contrast</a>.</p>
 
 <div class="option-heading">
   <h2><a class="anchor" id="reverse"></a>-reverse</h2>
