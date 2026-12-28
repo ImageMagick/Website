@@ -133,11 +133,10 @@ description: "Discover the architecture of ImageMagick, including its pixel cach
           <div class="terminal-card">
             <div class="p-3 text-light font-mono small overflow-auto" style="max-height: 75svh;">
               <pre class="mb-0 text-light">
-image=AllocateImage(image_info);<br>
-if (SetImageExtent(image,640,480) == MagickFalse)<br>
-  { /* an exception was thrown */ }<br>
-(void) QueryMagickColor("red",<br>
-  &amp;image-&gt;background_color,&amp;image-&gt;exception);<br>
+image=AllocateImage(image_info);
+if (SetImageExtent(image,640,480) == MagickFalse)
+  { /* an exception was thrown */ }
+(void) QueryMagickColor("red",&amp;image-&gt;background_color,&amp;image-&gt;exception);
 SetImageBackgroundColor(image);
             </div>
           </div>
@@ -150,9 +149,9 @@ SetImageBackgroundColor(image);
           <div class="terminal-card">
             <div class="p-3 text-light font-mono small overflow-auto" style="max-height: 75svh;">
               <pre class="mb-0 text-light">
-(void) strcpy(image_info-&gt;filename,"image.jpg");<br>
-image=ReadImage(image_info,exception);<br>
-if (image == (Image *) NULL)<br>
+(void) strcpy(image_info-&gt;filename,"image.jpg");
+image=ReadImage(image_info,exception);
+if (image == (Image *) NULL)
   { /* an exception was thrown */ }
             </div>
           </div>
@@ -165,8 +164,8 @@ if (image == (Image *) NULL)<br>
           <div class="terminal-card">
             <div class="p-3 text-light font-mono small overflow-auto" style="max-height: 75svh;">
               <pre class="mb-0 text-light">
-image=BlobToImage(blob_info,blob,extent,exception);<br>
-if (image == (Image *) NULL)<br>
+image=BlobToImage(blob_info,blob,extent,exception);
+if (image == (Image *) NULL)
   { /* an exception was thrown */ }
             </div>
           </div>
