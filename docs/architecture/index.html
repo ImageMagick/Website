@@ -135,9 +135,9 @@ description: "Discover the architecture of ImageMagick, including its pixel cach
               <pre class="mb-0 text-light">
 image=AllocateImage(image_info);<br>
 if (SetImageExtent(image,640,480) == MagickFalse)<br>
-&nbsp;&nbsp;{ /* an exception was thrown */ }<br>
+  { /* an exception was thrown */ }<br>
 (void) QueryMagickColor("red",<br>
-&nbsp;&nbsp;&amp;image-&gt;background_color,&amp;image-&gt;exception);<br>
+  &amp;image-&gt;background_color,&amp;image-&gt;exception);<br>
 SetImageBackgroundColor(image);
             </div>
           </div>
@@ -153,7 +153,7 @@ SetImageBackgroundColor(image);
 (void) strcpy(image_info-&gt;filename,"image.jpg");<br>
 image=ReadImage(image_info,exception);<br>
 if (image == (Image *) NULL)<br>
-&nbsp;&nbsp;{ /* an exception was thrown */ }
+  { /* an exception was thrown */ }
             </div>
           </div>
         </div>
@@ -167,7 +167,7 @@ if (image == (Image *) NULL)<br>
               <pre class="mb-0 text-light">
 image=BlobToImage(blob_info,blob,extent,exception);<br>
 if (image == (Image *) NULL)<br>
-&nbsp;&nbsp;{ /* an exception was thrown */ }
+  { /* an exception was thrown */ }
             </div>
           </div>
         </div>
