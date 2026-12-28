@@ -831,9 +831,7 @@ static Image *ReadMGKImage(const ImageInfo *image_info,ExceptionInfo *exception)
 static MagickBooleanType WriteMGKImage(const ImageInfo *image_info,Image *image,
   ExceptionInfo *exception)
 {
-  /* Convert to RGBColorspace, write "id=mgk
-&lt;cols&gt; &lt;rows&gt;
-" header,
+  /* Convert to RGBColorspace, write "id=mgk &lt;cols&gt; &lt;rows&gt;" header,
      and stream scanlines via GetVirtualPixels() + WriteBlob(). */
 }
 
