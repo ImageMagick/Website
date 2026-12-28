@@ -133,12 +133,12 @@ description: "Discover the architecture of ImageMagick, including its pixel cach
           <div class="terminal-card">
             <div class="p-3 text-light font-mono small overflow-auto" style="max-height: 75svh;">
               <pre class="mb-0 text-light">
-              image=AllocateImage(image_info);<br>
-              if (SetImageExtent(image,640,480) == MagickFalse)<br>
-              &nbsp;&nbsp;{ /* an exception was thrown */ }<br>
-              (void) QueryMagickColor("red",<br>
-              &nbsp;&nbsp;&amp;image-&gt;background_color,&amp;image-&gt;exception);<br>
-              SetImageBackgroundColor(image);
+image=AllocateImage(image_info);<br>
+if (SetImageExtent(image,640,480) == MagickFalse)<br>
+&nbsp;&nbsp;{ /* an exception was thrown */ }<br>
+(void) QueryMagickColor("red",<br>
+&nbsp;&nbsp;&amp;image-&gt;background_color,&amp;image-&gt;exception);<br>
+SetImageBackgroundColor(image);
             </div>
           </div>
         </div>
@@ -150,10 +150,10 @@ description: "Discover the architecture of ImageMagick, including its pixel cach
           <div class="terminal-card">
             <div class="p-3 text-light font-mono small overflow-auto" style="max-height: 75svh;">
               <pre class="mb-0 text-light">
-              (void) strcpy(image_info-&gt;filename,"image.jpg");<br>
-              image=ReadImage(image_info,exception);<br>
-              if (image == (Image *) NULL)<br>
-              &nbsp;&nbsp;{ /* an exception was thrown */ }
+(void) strcpy(image_info-&gt;filename,"image.jpg");<br>
+image=ReadImage(image_info,exception);<br>
+if (image == (Image *) NULL)<br>
+&nbsp;&nbsp;{ /* an exception was thrown */ }
             </div>
           </div>
         </div>
@@ -165,9 +165,9 @@ description: "Discover the architecture of ImageMagick, including its pixel cach
           <div class="terminal-card">
             <div class="p-3 text-light font-mono small overflow-auto" style="max-height: 75svh;">
               <pre class="mb-0 text-light">
-              image=BlobToImage(blob_info,blob,extent,exception);<br>
-              if (image == (Image *) NULL)<br>
-              &nbsp;&nbsp;{ /* an exception was thrown */ }
+image=BlobToImage(blob_info,blob,extent,exception);<br>
+if (image == (Image *) NULL)<br>
+&nbsp;&nbsp;{ /* an exception was thrown */ }
             </div>
           </div>
         </div>
