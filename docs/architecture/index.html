@@ -823,12 +823,12 @@ image=ReadStream(image_info,&amp;StreamPixels,exception);</code></pre>
 <span class="text-success">$</span> magick -define registry:temporary-path=/data/tmp -limit area 0 logo: -resize 250000x250000 logo.miff
 
 <span class="text-secondary"># Monitor long-running disk-backed operations</span>
-<span class="text-success">$</span> magick -monitor -limit memory 2GiB -limit map 4GiB -define registry:temporary-path=/data/tmp   logo: -resize 250000x250000 logo.miff
+<span class="text-success">$</span> magick -monitor -limit memory 2GiB -limit map 4GiB -define registry:temporary-path=/data/tmp logo: -resize 250000x250000 logo.miff
 
 <span class="text-secondary"># Offload across multiple distributed pixel cache hosts</span>
 <span class="text-success">$</span> magick -distribute-cache 6668 &amp;  <span class="text-secondary"># on 192.168.100.50</span>
 <span class="text-success">$</span> magick -distribute-cache 6668 &amp;  <span class="text-secondary"># on 192.168.100.51</span>
-<span class="text-success">$</span> magick -limit memory 2mb -limit map 2mb -limit disk 2gb   -define registry:cache:hosts=192.168.100.50:6668,192.168.100.51:6668   myhugeimage.jpg -sharpen 5x2 myhugeimage.png</samp></pre>
+<span class="text-success">$</span> magick -limit memory 2mb -limit map 2mb -limit disk 2gb -define registry:cache:hosts=192.168.100.50:6668,192.168.100.51:6668 myhugeimage.jpg -sharpen 5x2 myhugeimage.png</samp></pre>
         </div>
       </div>
     </div>
