@@ -131,7 +131,8 @@ description: "Discover the architecture of ImageMagick, including its pixel cach
           <h6 class="fw-bold text-primary mb-2">Canvas Initialized</h6>
           <p class="small text-body-secondary mb-2">Create a canvas initialized to a background color:</p>
           <div class="terminal-card">
-            <div class="p-2 text-light font-mono small">
+            <div class="p-3 text-light font-mono small overflow-auto" style="max-height: 75svh;">
+              <pre class="mb-0 text-light">
               image=AllocateImage(image_info);<br>
               if (SetImageExtent(image,640,480) == MagickFalse)<br>
               &nbsp;&nbsp;{ /* an exception was thrown */ }<br>
@@ -147,7 +148,8 @@ description: "Discover the architecture of ImageMagick, including its pixel cach
           <h6 class="fw-bold text-primary mb-2">From Disk Image</h6>
           <p class="small text-body-secondary mb-2">Create from a JPEG image on disk:</p>
           <div class="terminal-card">
-            <div class="p-2 text-light font-mono small">
+            <div class="p-3 text-light font-mono small overflow-auto" style="max-height: 75svh;">
+              <pre class="mb-0 text-light">
               (void) strcpy(image_info-&gt;filename,"image.jpg");<br>
               image=ReadImage(image_info,exception);<br>
               if (image == (Image *) NULL)<br>
@@ -161,7 +163,8 @@ description: "Discover the architecture of ImageMagick, including its pixel cach
           <h6 class="fw-bold text-primary mb-2">From Memory Blob</h6>
           <p class="small text-body-secondary mb-2">Create from a memory-based image blob:</p>
           <div class="terminal-card">
-            <div class="p-2 text-light font-mono small">
+            <div class="p-3 text-light font-mono small overflow-auto" style="max-height: 75svh;">
+              <pre class="mb-0 text-light">
               image=BlobToImage(blob_info,blob,extent,exception);<br>
               if (image == (Image *) NULL)<br>
               &nbsp;&nbsp;{ /* an exception was thrown */ }
