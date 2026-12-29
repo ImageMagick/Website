@@ -85,12 +85,6 @@ $example->Label('Auto Threshold');
 $example->AutoThreshold();
 push(@$images,$example);
 
-print "Bilateral Blur...\n";
-$example=$model->Clone();
-$example->Label('Bilateral Blur');
-$example->BilateralBlur('8x8');
-push(@$images,$example);
-
 print "Blur...\n";
 $example=$model->Clone();
 $example->Label('Blur');
@@ -101,12 +95,6 @@ print "Border...\n";
 $example=$model->Clone();
 $example->Label('Border');
 $example->Border(geometry=>'6x6',color=>'gold');
-push(@$images,$example);
-
-print "CLAHE...\n";
-$example=$model->Clone();
-$example->Label('CLAHE');
-$example->CLAHE('128x192+32+3');
 push(@$images,$example);
 
 print "Channel...\n";
@@ -370,12 +358,6 @@ $example->Label('Quantize');
 $example->Quantize();
 push(@$images,$example);
 
-print "Rotational Blur...\n";
-$example=$model->Clone();
-$example->Label('Rotational Blur');
-$example->RotationalBlur(10);
-push(@$images,$example);
-
 print "Raise...\n";
 $example=$model->Clone();
 $example->Label('Raise');
@@ -394,6 +376,12 @@ $example->Label('Resize');
 $example->Resize('60%');
 push(@$images,$example);
 
+print "Retinex...\n";
+$example=$model->Clone();
+$example->Label('Retinex');
+$example->Retinex('1x1+240+3%');
+push(@$images,$example);
+
 print "Roll...\n";
 $example=$model->Clone();
 $example->Label('Roll');
@@ -404,6 +392,12 @@ print "Rotate...\n";
 $example=$model->Clone();
 $example->Label('Rotate');
 $example->Rotate(45);
+push(@$images,$example);
+
+print "Rotational Blur...\n";
+$example=$model->Clone();
+$example->Label('Rotational Blur');
+$example->RotationalBlur(10);
 push(@$images,$example);
 
 print "Sample...\n";
@@ -515,9 +509,9 @@ push(@$images,$example);
 # Create image montage.
 #
 print "Montage...\n";
-$montage=$images->Montage(font=>'Generic.ttf',geometry=>'160x200+8+4>',
+$montage=$images->Montage(font=>'Generic.ttf',geometry=>'140x160+8+4>',
   gravity=>'Center',tile=>'5x+10+200',compose=>'over',background=>'#ffffff',
-  pointsize=>20,fill=>'#600',stroke=>'none',shadow=>'true');
+  pointsize=>18,fill=>'#600',stroke=>'none',shadow=>'true');
 
 $logo=Image::Magick->new();
 $logo->Read('logo:');
@@ -525,7 +519,6 @@ $logo->Zoom('40%');
 $montage->Composite(image=>$logo,gravity=>'North');
 
 print "Write...\n";
-$montage->Set(matte=>'false');
-$montage->Write('demo.jpg');
+$montage->Write('demo.pam');
 print "Display...\n";
-$montage->Write('win:');
+$montage->Write(magick=>'SHOW',title=>"PerlMagick Demo");
