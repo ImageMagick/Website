@@ -7171,15 +7171,15 @@ correction, apply the transform, then restore it like this:</p>
 
 <p class="lead">Enhance the color, contrast, and shadow detail of an RGB or grayscale image, especially a dark, hazy, or low contrast image.</p>
 
-<p>This option is a multiscale retinex with a color boost. Each color channel, or the single channel of a grayscale image, is compared to its surroundings, blurred by several amounts, the color is boosted, and the result is stretched to the full range of brightness.</p>
+<p>This option is a multiscale retinex with a color boost. Each color channel, or the single channel of a grayscale image, is compared to its surroundings through a process that includes: blurring by several amounts, the color is boosted, and the result is stretched to the full range of brightness.</p>
 
 <dl class="row">
     <dt class="col-md-4">contrast</dt>
-    <dd class="col-md-8">the contrast gain, up to 10. Larger values increase the contrast and, for color images, the saturation, and smaller values decrease them. The default is 1, no additional gain. 0 is special: it turns off the final clipping, and stretches the entire range of values.</dd>
+    <dd class="col-md-8">the contrast gain, 0 up to 10. Larger values increase the contrast and, for color images, the saturation, and smaller values decrease them. The default is 1, no additional gain. 0 is special: it turns off the final clipping, and stretches the entire range of values.</dd>
     <dt class="col-md-4">brightness</dt>
-    <dd class="col-md-8">the brightness, greater than 0 and up to 10. Larger values increase the brightness and smaller values decrease it. The default is 1, no change.</dd>
+    <dd class="col-md-8">the brightness gain, greater than 0 and up to 10. Larger values increase the brightness and smaller values decrease it. The default is 1, no additional gain.</dd>
     <dt class="col-md-4">max-blur</dt>
-    <dd class="col-md-8">the largest blur, in pixels, of the surroundings the image is compared to, from 16 to 250. With at least two blurs and the default level spread, this is the sigma of the largest Gaussian blur. Smaller values bring out local detail and larger values preserve the overall light and dark areas. The default is 240.</dd>
+    <dd class="col-md-8">the largest blur, in pixels, of the surroundings with which the image is compared, from 16 to 250. With at least two blurs and the default level spread, this is the sigma of the largest Gaussian blur. Smaller values bring out local detail and larger values preserve the overall light and dark areas. The default is 240.</dd>
     <dt class="col-md-4">number-blurs</dt>
     <dd class="col-md-8">the number of blurs, from 1 to 8. The default is 3.</dd>
 </dl>
@@ -7196,12 +7196,12 @@ correction, apply the transform, then restore it like this:</p>
 
 <pre class="p-3 mb-2 text-body-secondary bg-body-tertiary cli"><samp>$ magick butterfly.jpg -define retinex:level-spread=low -retinex 1x1+240+3 butterfly-retinex.jpg</samp></pre>
 
-<p>Internally, the log ratios of the image to its surroundings are averaged and normalized, multiplied by the log ratio of each channel to the pixel intensity, then stretched so that the darkest 3% of the pixels are black and the brightest 1% are white. The <var>contrast</var> multiplies the result about the midpoint of that range, and a <var>contrast</var> of 0 stretches the darkest value to black and the brightest to white instead. Finally, the <var>brightness</var> is applied as a gamma, as with <a href="#gamma">-gamma</a>, so it changes the midtones the most, and black and white not at all.</p>
+<p>Internally, for each channel, the log ratios of the image to its blurred image for each blur amount are averaged and normalized, then stretched so that the darkest 3% of the pixels are black and the brightest 1% are white. The <var>contrast</var> multiplies the result about the midpoint of that range, and a <var>contrast</var> of 0 stretches the darkest value to black and the brightest to white instead. Finally, the <var>brightness</var> is applied as a gamma, see <a href="#gamma">-gamma</a>, so it changes the midtones the most, and black and white not at all.</p>
 
 <p>The sigmas of the Gaussian blurs are computed from <var>max-blur</var>, <var>number-blurs</var>, and the level spread. For three blurs and a <var>max-blur</var> of 240, they are:</p>
 
 <ul>
-  <li><code>balanced</code>: 5, 20, and 240. In general, <var>max-blur</var>/48, <var>max-blur</var>/12, and <var>max-blur</var>.</li>
+  <li><code>balanced</code>: 5, 20, and 240. Specifically, <var>max-blur</var>/48, <var>max-blur</var>/12, and <var>max-blur</var>.</li>
   <li><code>low</code>: 3, 8.2, and 40.4.</li>
   <li><code>high</code>: 201.6, 233.8, and 239.</li>
 </ul>
