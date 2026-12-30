@@ -7177,7 +7177,7 @@ correction, apply the transform, then restore it like this:</p>
 
 <dl class="row">
     <dt class="col-md-4">contrast</dt>
-    <dd class="col-md-8">the contrast gain, 0 up to 10. Larger values increase the contrast and, for color images, the saturation, and smaller values decrease them. The default is 1, no additional gain. 0 is special: it turns off the final clipping, and stretches the entire range of values.</dd>
+    <dd class="col-md-8">the contrast gain, 0 up to 10. Larger values increase the contrast and, for color images, the saturation, and smaller values decrease them. The default is 1. 0 is special: it turns off the final clipping, and stretches the entire range of values.</dd>
     <dt class="col-md-4">brightness</dt>
     <dd class="col-md-8">the brightness gain, greater than 0 and up to 10. Larger values increase the brightness and smaller values decrease it. The default is 1, no additional gain.</dd>
     <dt class="col-md-4">max-blur</dt>
@@ -7214,7 +7214,9 @@ correction, apply the transform, then restore it like this:</p>
 
 <pre class="p-3 mb-2 text-body-secondary bg-body-tertiary cli"><samp>$ magick butterfly.jpg -retinex 0x1+240+3 -contrast-stretch 5x2% butterfly-retinex.jpg</samp></pre>
 
-<p>Because the surroundings are measured in pixels, the same photo at a different size can give a slightly different result. Large flat areas, such as the white background of a drawing, tend toward gray, or toward black if there is little else in the image, so this option is best suited to photos. An image of a single color is unchanged, and so is the alpha channel. Otherwise, no values leave the image unchanged.</p>
+<p>Because the surroundings are measured in pixels, the same photo at a different size can give a slightly different result. Large flat areas, such as the white background of a drawing, tend toward gray, or toward black if there is little else in the image, so this option is best suited to photos. An image of a single color is unchanged, and so is the alpha channel.</p>
+
+<p>No combination of argument values leave the image unchanged.</p>
 
 <p>An image in another colorspace, such as CMYK, is converted to sRGB for processing and then back to its original colorspace, so you do not need to convert it first. A grayscale image remains grayscale.</p>
 
