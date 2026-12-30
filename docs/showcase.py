@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the ImageMagick showcase from image/showcase/rose.jpg.
+"""Build the ImageMagick showcase from image/showcase/boat.jpg.
 
   python3 showcase.py            run every command, write image/showcase/ and examples/index.html
   python3 showcase.py --page     rewrite examples/index.html only
@@ -18,12 +18,12 @@ MAGICK = os.environ.get("MAGICK", "magick")
 
 # The pictures the examples start from. The second and third are made from the first.
 SOURCES = {
-    "noisy.jpg": "magick rose.jpg -seed 5 -attenuate 2 +noise Gaussian noisy.jpg",
-    "faded.jpg": "magick rose.jpg +level 25%,65% faded.jpg",
+    "noisy.jpg": "magick boat.jpg -seed 5 -attenuate 2 +noise Gaussian noisy.jpg",
+    "faded.jpg": "magick boat.jpg +level 25%,65% faded.jpg",
 }
 
 
-def T(name, ops, anchor, src="rose.jpg", cmd=None, note=None):
+def T(name, ops, anchor, src="boat.jpg", cmd=None, note=None):
     s = slug(name)
     return dict(name=name, ops=ops, anchor=anchor, src=src, slug=s, note=note,
                 cmd=cmd or f"magick {src} {ops} {s}.png")
@@ -40,7 +40,7 @@ TILES = {
         T("Adaptive Resize", "-adaptive-resize 60%", "adaptive-resize"),
         T("Sample", "-sample 60%", "sample"),
         T("Scale", "-scale 5% -scale 2000%", "scale"),
-        T("Crop", "-crop 300x300+230+60 +repage", "crop"),
+        T("Crop", "-crop 300x300+150+130 +repage", "crop"),
         T("Shave", "-shave 110x60", "shave"),
     ],
     "Rotate and distort": [
@@ -56,8 +56,8 @@ TILES = {
         T("Wave", "-background none -wave 25x240", "wave"),
     ],
     "Color": [
-        T("Grayscale", "-grayscale Brightness", "grayscale"),
-        T("Monochrome", "-channel R -separate -monochrome", "monochrome"),
+        T("Grayscale", "-grayscale Rec709Luma", "grayscale"),
+        T("Monochrome", "-monochrome", "monochrome"),
         T("Negate", "-negate", "negate"),
         T("Tint", "-fill gold -tint 100", "tint"),
         T("Modulate", "-modulate 100,130,40", "modulate"),
@@ -65,18 +65,18 @@ TILES = {
         T("Color Matrix", '-color-matrix "0 0 1  0 1 0  1 0 0"', "color-matrix"),
         T("Channel", "-channel R -separate", "channel"),
         T("Solarize", "-solarize 30%", "solarize"),
-        T("Posterize", "-posterize 3", "posterize"),
-        T("Quantize", "+dither -colors 6", "colors"),
-        T("Segment", "-segment 1x1", "segment"),
+        T("Posterize", "+dither -posterize 3", "posterize"),
+        T("Quantize", "+dither -colors 12", "colors"),
+        T("Segment", "-colorspace Lab -segment 1x1 -colorspace sRGB", "segment"),
     ],
     "Tone and contrast": [
         T("Auto Level", "-auto-level", "auto-level", FADED),
         T("Normalize", "-normalize", "normalize", FADED),
-        T("Level", "-level 25%,50%", "level", FADED),
+        T("Level", "-level 25%,65%", "level", FADED),
         T("Linear Stretch", "-linear-stretch 2%x2%", "linear-stretch", FADED),
         T("Contrast Stretch", "-contrast-stretch 2%x4%", "contrast-stretch", FADED),
         T("Contrast", "-brightness-contrast 0x50", "brightness-contrast", FADED),
-        T("Sigmoidal Contrast", "-sigmoidal-contrast 12x40%", "sigmoidal-contrast", FADED),
+        T("Sigmoidal Contrast", "-sigmoidal-contrast 12x45%", "sigmoidal-contrast", FADED),
         T("Gamma", "-gamma 2", "gamma"),
         T("Auto Gamma", "-auto-gamma", "auto-gamma"),
         T("Equalize", "-equalize", "equalize"),
@@ -103,31 +103,31 @@ TILES = {
         T("Kuwahara", "-kuwahara 5", "kuwahara", NOISY),
     ],
     "Artistic effects": [
-        T("Charcoal", "-charcoal 2", "charcoal"),
+        T("Charcoal", "-charcoal 1", "charcoal"),
         T("Sketch", "-colorspace Gray -sketch 0x20+120", "sketch"),
         T("Oil Paint", "-paint 9", "paint"),
         T("Emboss", "-emboss 0x2", "emboss"),
-        T("Shade", "-channel R -separate -shade 120x30", "shade"),
+        T("Shade", "-shade 120x30", "shade"),
         T("Spread", "-spread 12", "spread"),
         T("Vignette", "-background white -vignette 0x40", "vignette"),
         T("Polaroid", "-caption Magick -gravity center -background none -polaroid -5", "polaroid"),
-        T("Fx", '-fx "u*(1+sin(i/12))"', "fx"),
+        T("Fx", '-fx "u*(1+0.5*sin(i/12))"', "fx"),
         T("Encipher", "-encipher key.txt", "encipher",
-          cmd="echo Magick > key.txt && magick rose.jpg -encipher key.txt encipher.png"),
+          cmd="echo Magick > key.txt && magick boat.jpg -encipher key.txt encipher.png"),
     ],
     "Edges, thresholds and shape": [
         T("Detect Edges", "-edge 2", "edge"),
-        T("Auto Threshold", "-channel R -separate -auto-threshold Otsu", "auto-threshold"),
-        T("Adaptive Threshold", "-channel R -separate -lat 25x25+3%", "lat"),
+        T("Auto Threshold", "-auto-threshold Otsu", "auto-threshold"),
+        T("Adaptive Threshold", "-colorspace Gray -lat 25x25+3%", "lat"),
         T("Morphology", "-morphology Dilate Diamond:6", "morphology"),
     ],
     "Borders, text and overlays": [
         T("Border", "-bordercolor gold -border 24", "border"),
         T("Frame", "-mattecolor gray -frame 40x40+10+10", "frame"),
         T("Raise", "-raise 30", "raise"),
-        T("Annotate", "-gravity southwest -fill white -pointsize 90 -annotate +20+10 Magick", "annotate"),
-        T("Draw", '-fill none -stroke gold -strokewidth 6 -draw "circle 380,270 380,70"', "draw"),
-        T("Composite", "wizard: -geometry x220+20+20 -composite", "composite"),
+        T("Annotate", "-gravity southeast -fill white -pointsize 90 -annotate +20+0 Magick", "annotate"),
+        T("Draw", '-fill none -stroke gold -strokewidth 6 -draw "circle 264,323 264,275"', "draw"),
+        T("Composite", "wizard: -geometry x180+565+20 -composite", "composite"),
     ],
     "Images from scratch": [
         T("Gradient", "gradient:dodgerblue-gold", "size",
@@ -149,7 +149,7 @@ def run(cmd, tmp, out):
 
 def build_images():
     with tempfile.TemporaryDirectory() as tmp:
-        shutil.copy(IMAGES / "rose.jpg", tmp)
+        shutil.copy(IMAGES / "boat.jpg", tmp)
         for name, cmd in SOURCES.items():
             run(cmd, tmp, name)
             shutil.copy(Path(tmp) / name, IMAGES)
@@ -166,7 +166,7 @@ def tile(t):
     # Keep option names such as -auto-level from breaking at their hyphens.
     code = " ".join(f"<span>{esc(w)}</span>" if re.match(r"[-+][a-z]", w) else esc(w) for w in t["ops"].split())
     extra = ""
-    if t["src"] != "rose.jpg":
+    if t["src"] != "boat.jpg":
         extra += f'\n            <span class="sc-note">Starts from {t["src"]}</span>'
     if t["note"]:
         extra += f'\n            <span class="sc-note">{esc(t["note"])}</span>'
@@ -193,7 +193,7 @@ def build_page():
   </section>
 """ for c, ts in TILES.items())
     page = (ROOT / "template.html").read_text()
-    for k, v in {"@COUNT@": str(len(ALL)), "@NOISY@": esc(SOURCES["noisy.jpg"]),
+    for k, v in {"@NOISY@": esc(SOURCES["noisy.jpg"]),
                  "@FADED@": esc(SOURCES["faded.jpg"]), "@NAV@": nav, "@SECTIONS@": body}.items():
         page = page.replace(k, v)
     PAGE.parent.mkdir(exist_ok=True)

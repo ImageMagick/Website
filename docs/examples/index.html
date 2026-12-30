@@ -1,6 +1,6 @@
 ---
 title: "ImageMagick Showcase"
-description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a rose, each with the command that made it. Browse examples of resizing, distortion, color, contrast, noise removal, artistic effects, and more."
+description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a fishing boat, each with the command that made it. Browse examples of resizing, distortion, color, contrast, noise removal, artistic effects, and more."
 ---
 
 <style>
@@ -15,25 +15,25 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
 
 <div class="container py-4">
   <!-- How it works -->
-  <img class="img-fluid rounded w-100" src="/image/showcase/rose.jpg" alt="The original picture: a red rose in sunlight, with a blue iris on the left and green leaves on the right" width="720" height="480">
-  <h2 class="h4">One rose, 75+ operations</h2>
-  <p><a href="/image/showcase/rose.jpg" download>Download rose.jpg</a>, then copy any command below and run it in the same folder. For example:</p>
-  <pre class="p-3 mb-3 rounded text-body-secondary bg-body-tertiary sc-cmd"><samp>$ magick rose.jpg -charcoal 2 charcoal.png</samp></pre>
-  <p>To use your own image, replace <code>rose.jpg</code> with its filename. Each name links to the option's documentation.</p>
+  <img class="img-fluid rounded w-100" src="/image/showcase/boat.jpg" alt="The original picture: a red and yellow wooden fishing boat moored on calm blue-green water, with small boats along the quay behind it" width="720" height="480">
+  <h2 class="h4">One boat, 75+ operations</h2>
+  <p><a href="/image/showcase/boat.jpg" download>Download boat.jpg</a>, then copy any command below and run it in the same folder. For example:</p>
+  <pre class="p-3 mb-3 rounded text-body-secondary bg-body-tertiary sc-cmd"><samp>$ magick boat.jpg -charcoal 1 charcoal.png</samp></pre>
+  <p>To use your own image, replace <code>boat.jpg</code> with its filename. Each name links to the option's documentation.</p>
 
   <!-- Problem pictures -->
   <h3 class="h5">Two pictures with something to fix</h3>
   <p>Denoising and contrast operations need a flawed picture to work on, so those examples start from one of these. Download them, or make them yourself.</p>
   <div class="row row-cols-1 row-cols-sm-2 g-3 mb-4">
     <div class="col">
-      <img class="img-fluid rounded" src="/image/showcase/noisy.jpg" alt="The rose covered in speckled noise" width="720" height="480" loading="lazy">
+      <img class="img-fluid rounded" src="/image/showcase/noisy.jpg" alt="The boat covered in speckled noise" width="720" height="480" loading="lazy">
       <a class="d-inline-block mt-2 fw-semibold" href="/image/showcase/noisy.jpg" download>Download noisy.jpg</a>
-      <code class="sc-code">magick rose.jpg -seed 5 -attenuate 2 +noise Gaussian noisy.jpg</code>
+      <code class="sc-code">magick boat.jpg -seed 5 -attenuate 2 +noise Gaussian noisy.jpg</code>
     </div>
     <div class="col">
-      <img class="img-fluid rounded" src="/image/showcase/faded.jpg" alt="The rose looking washed out and gray" width="720" height="480" loading="lazy">
+      <img class="img-fluid rounded" src="/image/showcase/faded.jpg" alt="The boat looking washed out and gray" width="720" height="480" loading="lazy">
       <a class="d-inline-block mt-2 fw-semibold" href="/image/showcase/faded.jpg" download>Download faded.jpg</a>
-      <code class="sc-code">magick rose.jpg +level 25%,65% faded.jpg</code>
+      <code class="sc-code">magick boat.jpg +level 25%,65% faded.jpg</code>
     </div>
   </div>
 
@@ -65,7 +65,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#resize">Resize</a>
             <code class="sc-code"><span>-resize</span> 60%</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -resize 60% resize.png" aria-label="Copy the Resize command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -resize 60% resize.png" aria-label="Copy the Resize command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -75,7 +75,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#adaptive-resize">Adaptive Resize</a>
             <code class="sc-code"><span>-adaptive-resize</span> 60%</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -adaptive-resize 60% adaptive-resize.png" aria-label="Copy the Adaptive Resize command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -adaptive-resize 60% adaptive-resize.png" aria-label="Copy the Adaptive Resize command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -85,7 +85,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#sample">Sample</a>
             <code class="sc-code"><span>-sample</span> 60%</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -sample 60% sample.png" aria-label="Copy the Sample command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -sample 60% sample.png" aria-label="Copy the Sample command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -95,7 +95,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#scale">Scale</a>
             <code class="sc-code"><span>-scale</span> 5% <span>-scale</span> 2000%</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -scale 5% -scale 2000% scale.png" aria-label="Copy the Scale command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -scale 5% -scale 2000% scale.png" aria-label="Copy the Scale command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -104,8 +104,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/crop.webp" alt="Crop example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#crop">Crop</a>
-            <code class="sc-code"><span>-crop</span> 300x300+230+60 <span>+repage</span></code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -crop 300x300+230+60 +repage crop.png" aria-label="Copy the Crop command">Copy command</button>
+            <code class="sc-code"><span>-crop</span> 300x300+150+130 <span>+repage</span></code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -crop 300x300+150+130 +repage crop.png" aria-label="Copy the Crop command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -115,7 +115,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#shave">Shave</a>
             <code class="sc-code"><span>-shave</span> 110x60</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -shave 110x60 shave.png" aria-label="Copy the Shave command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -shave 110x60 shave.png" aria-label="Copy the Shave command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -131,7 +131,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#flip">Flip</a>
             <code class="sc-code"><span>-flip</span></code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -flip flip.png" aria-label="Copy the Flip command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -flip flip.png" aria-label="Copy the Flip command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -141,7 +141,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#flop">Flop</a>
             <code class="sc-code"><span>-flop</span></code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -flop flop.png" aria-label="Copy the Flop command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -flop flop.png" aria-label="Copy the Flop command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -151,7 +151,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#rotate">Rotate</a>
             <code class="sc-code"><span>-background</span> none <span>-rotate</span> 30</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -background none -rotate 30 rotate.png" aria-label="Copy the Rotate command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -background none -rotate 30 rotate.png" aria-label="Copy the Rotate command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -161,7 +161,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#shear">Shear</a>
             <code class="sc-code"><span>-alpha</span> set <span>-background</span> none <span>-shear</span> 20x10</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -alpha set -background none -shear 20x10 shear.png" aria-label="Copy the Shear command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -alpha set -background none -shear 20x10 shear.png" aria-label="Copy the Shear command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -171,7 +171,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#roll">Roll</a>
             <code class="sc-code"><span>-roll</span> +240+160</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -roll +240+160 roll.png" aria-label="Copy the Roll command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -roll +240+160 roll.png" aria-label="Copy the Roll command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -181,7 +181,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#distort">Distort</a>
             <code class="sc-code"><span>-virtual-pixel</span> none <span>-distort</span> Arc 60</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -virtual-pixel none -distort Arc 60 distort.png" aria-label="Copy the Distort command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -virtual-pixel none -distort Arc 60 distort.png" aria-label="Copy the Distort command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -191,7 +191,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#swirl">Swirl</a>
             <code class="sc-code"><span>-swirl</span> 180</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -swirl 180 swirl.png" aria-label="Copy the Swirl command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -swirl 180 swirl.png" aria-label="Copy the Swirl command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -201,7 +201,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#implode">Implode</a>
             <code class="sc-code"><span>-implode</span> 0.5</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -implode 0.5 implode.png" aria-label="Copy the Implode command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -implode 0.5 implode.png" aria-label="Copy the Implode command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -211,7 +211,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#implode">Explode</a>
             <code class="sc-code"><span>-implode</span> -1</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -implode -1 explode.png" aria-label="Copy the Explode command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -implode -1 explode.png" aria-label="Copy the Explode command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -221,7 +221,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#wave">Wave</a>
             <code class="sc-code"><span>-background</span> none <span>-wave</span> 25x240</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -background none -wave 25x240 wave.png" aria-label="Copy the Wave command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -background none -wave 25x240 wave.png" aria-label="Copy the Wave command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -236,8 +236,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/grayscale.webp" alt="Grayscale example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#grayscale">Grayscale</a>
-            <code class="sc-code"><span>-grayscale</span> Brightness</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -grayscale Brightness grayscale.png" aria-label="Copy the Grayscale command">Copy command</button>
+            <code class="sc-code"><span>-grayscale</span> Rec709Luma</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -grayscale Rec709Luma grayscale.png" aria-label="Copy the Grayscale command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -246,8 +246,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/monochrome.webp" alt="Monochrome example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#monochrome">Monochrome</a>
-            <code class="sc-code"><span>-channel</span> R <span>-separate</span> <span>-monochrome</span></code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -channel R -separate -monochrome monochrome.png" aria-label="Copy the Monochrome command">Copy command</button>
+            <code class="sc-code"><span>-monochrome</span></code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -monochrome monochrome.png" aria-label="Copy the Monochrome command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -257,7 +257,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#negate">Negate</a>
             <code class="sc-code"><span>-negate</span></code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -negate negate.png" aria-label="Copy the Negate command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -negate negate.png" aria-label="Copy the Negate command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -267,7 +267,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#tint">Tint</a>
             <code class="sc-code"><span>-fill</span> gold <span>-tint</span> 100</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -fill gold -tint 100 tint.png" aria-label="Copy the Tint command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -fill gold -tint 100 tint.png" aria-label="Copy the Tint command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -277,7 +277,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#modulate">Modulate</a>
             <code class="sc-code"><span>-modulate</span> 100,130,40</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -modulate 100,130,40 modulate.png" aria-label="Copy the Modulate command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -modulate 100,130,40 modulate.png" aria-label="Copy the Modulate command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -287,7 +287,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#colorspace">Colorspace</a>
             <code class="sc-code"><span>-colorspace</span> Lab <span>-set</span> colorspace sRGB</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -colorspace Lab -set colorspace sRGB colorspace.png" aria-label="Copy the Colorspace command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -colorspace Lab -set colorspace sRGB colorspace.png" aria-label="Copy the Colorspace command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -297,7 +297,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#color-matrix">Color Matrix</a>
             <code class="sc-code"><span>-color-matrix</span> &quot;0 0 1 0 1 0 1 0 0&quot;</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -color-matrix &quot;0 0 1  0 1 0  1 0 0&quot; color-matrix.png" aria-label="Copy the Color Matrix command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -color-matrix &quot;0 0 1  0 1 0  1 0 0&quot; color-matrix.png" aria-label="Copy the Color Matrix command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -307,7 +307,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#channel">Channel</a>
             <code class="sc-code"><span>-channel</span> R <span>-separate</span></code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -channel R -separate channel.png" aria-label="Copy the Channel command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -channel R -separate channel.png" aria-label="Copy the Channel command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -317,7 +317,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#solarize">Solarize</a>
             <code class="sc-code"><span>-solarize</span> 30%</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -solarize 30% solarize.png" aria-label="Copy the Solarize command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -solarize 30% solarize.png" aria-label="Copy the Solarize command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -326,8 +326,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/posterize.webp" alt="Posterize example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#posterize">Posterize</a>
-            <code class="sc-code"><span>-posterize</span> 3</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -posterize 3 posterize.png" aria-label="Copy the Posterize command">Copy command</button>
+            <code class="sc-code"><span>+dither</span> <span>-posterize</span> 3</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg +dither -posterize 3 posterize.png" aria-label="Copy the Posterize command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -336,8 +336,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/quantize.webp" alt="Quantize example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#colors">Quantize</a>
-            <code class="sc-code"><span>+dither</span> <span>-colors</span> 6</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg +dither -colors 6 quantize.png" aria-label="Copy the Quantize command">Copy command</button>
+            <code class="sc-code"><span>+dither</span> <span>-colors</span> 12</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg +dither -colors 12 quantize.png" aria-label="Copy the Quantize command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -346,8 +346,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/segment.webp" alt="Segment example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#segment">Segment</a>
-            <code class="sc-code"><span>-segment</span> 1x1</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -segment 1x1 segment.png" aria-label="Copy the Segment command">Copy command</button>
+            <code class="sc-code"><span>-colorspace</span> Lab <span>-segment</span> 1x1 <span>-colorspace</span> sRGB</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -colorspace Lab -segment 1x1 -colorspace sRGB segment.png" aria-label="Copy the Segment command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -385,8 +385,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#level">Level</a>
             <span class="sc-note">Starts from faded.jpg</span>
-            <code class="sc-code"><span>-level</span> 25%,50%</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick faded.jpg -level 25%,50% level.png" aria-label="Copy the Level command">Copy command</button>
+            <code class="sc-code"><span>-level</span> 25%,65%</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick faded.jpg -level 25%,65% level.png" aria-label="Copy the Level command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -429,8 +429,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#sigmoidal-contrast">Sigmoidal Contrast</a>
             <span class="sc-note">Starts from faded.jpg</span>
-            <code class="sc-code"><span>-sigmoidal-contrast</span> 12x40%</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick faded.jpg -sigmoidal-contrast 12x40% sigmoidal-contrast.png" aria-label="Copy the Sigmoidal Contrast command">Copy command</button>
+            <code class="sc-code"><span>-sigmoidal-contrast</span> 12x45%</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick faded.jpg -sigmoidal-contrast 12x45% sigmoidal-contrast.png" aria-label="Copy the Sigmoidal Contrast command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -440,7 +440,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#gamma">Gamma</a>
             <code class="sc-code"><span>-gamma</span> 2</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -gamma 2 gamma.png" aria-label="Copy the Gamma command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -gamma 2 gamma.png" aria-label="Copy the Gamma command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -450,7 +450,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#auto-gamma">Auto Gamma</a>
             <code class="sc-code"><span>-auto-gamma</span></code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -auto-gamma auto-gamma.png" aria-label="Copy the Auto Gamma command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -auto-gamma auto-gamma.png" aria-label="Copy the Auto Gamma command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -460,7 +460,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#equalize">Equalize</a>
             <code class="sc-code"><span>-equalize</span></code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -equalize equalize.png" aria-label="Copy the Equalize command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -equalize equalize.png" aria-label="Copy the Equalize command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -471,7 +471,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#retinex">Retinex</a>
             <span class="sc-note">Needs 7.1.2-40 or later</span>
             <code class="sc-code"><span>-retinex</span> 1x1+240+3</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -retinex 1x1+240+3 retinex.png" aria-label="Copy the Retinex command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -retinex 1x1+240+3 retinex.png" aria-label="Copy the Retinex command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -487,7 +487,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#blur">Blur</a>
             <code class="sc-code"><span>-blur</span> 0x8</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -blur 0x8 blur.png" aria-label="Copy the Blur command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -blur 0x8 blur.png" aria-label="Copy the Blur command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -497,7 +497,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#gaussian-blur">Gaussian Blur</a>
             <code class="sc-code"><span>-gaussian-blur</span> 0x5</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -gaussian-blur 0x5 gaussian-blur.png" aria-label="Copy the Gaussian Blur command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -gaussian-blur 0x5 gaussian-blur.png" aria-label="Copy the Gaussian Blur command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -507,7 +507,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#adaptive-blur">Adaptive Blur</a>
             <code class="sc-code"><span>-adaptive-blur</span> 0x8</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -adaptive-blur 0x8 adaptive-blur.png" aria-label="Copy the Adaptive Blur command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -adaptive-blur 0x8 adaptive-blur.png" aria-label="Copy the Adaptive Blur command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -517,7 +517,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#motion-blur">Motion Blur</a>
             <code class="sc-code"><span>-motion-blur</span> 0x20+45</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -motion-blur 0x20+45 motion-blur.png" aria-label="Copy the Motion Blur command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -motion-blur 0x20+45 motion-blur.png" aria-label="Copy the Motion Blur command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -527,7 +527,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#rotational-blur">Rotational Blur</a>
             <code class="sc-code"><span>-rotational-blur</span> 12</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -rotational-blur 12 rotational-blur.png" aria-label="Copy the Rotational Blur command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -rotational-blur 12 rotational-blur.png" aria-label="Copy the Rotational Blur command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -537,7 +537,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#sharpen">Sharpen</a>
             <code class="sc-code"><span>-sharpen</span> 0x6</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -sharpen 0x6 sharpen.png" aria-label="Copy the Sharpen command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -sharpen 0x6 sharpen.png" aria-label="Copy the Sharpen command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -547,7 +547,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#adaptive-sharpen">Adaptive Sharpen</a>
             <code class="sc-code"><span>-adaptive-sharpen</span> 0x6</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -adaptive-sharpen 0x6 adaptive-sharpen.png" aria-label="Copy the Adaptive Sharpen command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -adaptive-sharpen 0x6 adaptive-sharpen.png" aria-label="Copy the Adaptive Sharpen command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -557,7 +557,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#unsharp">Unsharp Mask</a>
             <code class="sc-code"><span>-unsharp</span> 0x6+3+0</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -unsharp 0x6+3+0 unsharp-mask.png" aria-label="Copy the Unsharp Mask command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -unsharp 0x6+3+0 unsharp-mask.png" aria-label="Copy the Unsharp Mask command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -567,7 +567,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#convolve">Convolve</a>
             <code class="sc-code"><span>-convolve</span> &quot;-1,-1,-1 -1,9,-1 -1,-1,-1&quot;</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -convolve &quot;-1,-1,-1 -1,9,-1 -1,-1,-1&quot; convolve.png" aria-label="Copy the Convolve command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -convolve &quot;-1,-1,-1 -1,9,-1 -1,-1,-1&quot; convolve.png" aria-label="Copy the Convolve command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -583,7 +583,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#noise">Add Noise</a>
             <code class="sc-code"><span>-attenuate</span> 2 <span>+noise</span> Laplacian</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -attenuate 2 +noise Laplacian add-noise.png" aria-label="Copy the Add Noise command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -attenuate 2 +noise Laplacian add-noise.png" aria-label="Copy the Add Noise command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -615,7 +615,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#statistic">Mode</a>
             <code class="sc-code"><span>-statistic</span> Mode 9x9</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -statistic Mode 9x9 mode.png" aria-label="Copy the Mode command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -statistic Mode 9x9 mode.png" aria-label="Copy the Mode command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -663,8 +663,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/charcoal.webp" alt="Charcoal example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#charcoal">Charcoal</a>
-            <code class="sc-code"><span>-charcoal</span> 2</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -charcoal 2 charcoal.png" aria-label="Copy the Charcoal command">Copy command</button>
+            <code class="sc-code"><span>-charcoal</span> 1</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -charcoal 1 charcoal.png" aria-label="Copy the Charcoal command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -674,7 +674,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#sketch">Sketch</a>
             <code class="sc-code"><span>-colorspace</span> Gray <span>-sketch</span> 0x20+120</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -colorspace Gray -sketch 0x20+120 sketch.png" aria-label="Copy the Sketch command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -colorspace Gray -sketch 0x20+120 sketch.png" aria-label="Copy the Sketch command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -684,7 +684,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#paint">Oil Paint</a>
             <code class="sc-code"><span>-paint</span> 9</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -paint 9 oil-paint.png" aria-label="Copy the Oil Paint command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -paint 9 oil-paint.png" aria-label="Copy the Oil Paint command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -694,7 +694,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#emboss">Emboss</a>
             <code class="sc-code"><span>-emboss</span> 0x2</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -emboss 0x2 emboss.png" aria-label="Copy the Emboss command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -emboss 0x2 emboss.png" aria-label="Copy the Emboss command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -703,8 +703,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/shade.webp" alt="Shade example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#shade">Shade</a>
-            <code class="sc-code"><span>-channel</span> R <span>-separate</span> <span>-shade</span> 120x30</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -channel R -separate -shade 120x30 shade.png" aria-label="Copy the Shade command">Copy command</button>
+            <code class="sc-code"><span>-shade</span> 120x30</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -shade 120x30 shade.png" aria-label="Copy the Shade command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -714,7 +714,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#spread">Spread</a>
             <code class="sc-code"><span>-spread</span> 12</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -spread 12 spread.png" aria-label="Copy the Spread command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -spread 12 spread.png" aria-label="Copy the Spread command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -724,7 +724,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#vignette">Vignette</a>
             <code class="sc-code"><span>-background</span> white <span>-vignette</span> 0x40</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -background white -vignette 0x40 vignette.png" aria-label="Copy the Vignette command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -background white -vignette 0x40 vignette.png" aria-label="Copy the Vignette command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -734,7 +734,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#polaroid">Polaroid</a>
             <code class="sc-code"><span>-caption</span> Magick <span>-gravity</span> center <span>-background</span> none <span>-polaroid</span> -5</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -caption Magick -gravity center -background none -polaroid -5 polaroid.png" aria-label="Copy the Polaroid command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -caption Magick -gravity center -background none -polaroid -5 polaroid.png" aria-label="Copy the Polaroid command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -743,8 +743,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/fx.webp" alt="Fx example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#fx">Fx</a>
-            <code class="sc-code"><span>-fx</span> &quot;u*(1+sin(i/12))&quot;</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -fx &quot;u*(1+sin(i/12))&quot; fx.png" aria-label="Copy the Fx command">Copy command</button>
+            <code class="sc-code"><span>-fx</span> &quot;u*(1+0.5*sin(i/12))&quot;</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -fx &quot;u*(1+0.5*sin(i/12))&quot; fx.png" aria-label="Copy the Fx command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -754,7 +754,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#encipher">Encipher</a>
             <code class="sc-code"><span>-encipher</span> key.txt</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="echo Magick &gt; key.txt &amp;&amp; magick rose.jpg -encipher key.txt encipher.png" aria-label="Copy the Encipher command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="echo Magick &gt; key.txt &amp;&amp; magick boat.jpg -encipher key.txt encipher.png" aria-label="Copy the Encipher command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -770,7 +770,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#edge">Detect Edges</a>
             <code class="sc-code"><span>-edge</span> 2</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -edge 2 detect-edges.png" aria-label="Copy the Detect Edges command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -edge 2 detect-edges.png" aria-label="Copy the Detect Edges command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -779,8 +779,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/auto-threshold.webp" alt="Auto Threshold example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#auto-threshold">Auto Threshold</a>
-            <code class="sc-code"><span>-channel</span> R <span>-separate</span> <span>-auto-threshold</span> Otsu</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -channel R -separate -auto-threshold Otsu auto-threshold.png" aria-label="Copy the Auto Threshold command">Copy command</button>
+            <code class="sc-code"><span>-auto-threshold</span> Otsu</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -auto-threshold Otsu auto-threshold.png" aria-label="Copy the Auto Threshold command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -789,8 +789,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/adaptive-threshold.webp" alt="Adaptive Threshold example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#lat">Adaptive Threshold</a>
-            <code class="sc-code"><span>-channel</span> R <span>-separate</span> <span>-lat</span> 25x25+3%</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -channel R -separate -lat 25x25+3% adaptive-threshold.png" aria-label="Copy the Adaptive Threshold command">Copy command</button>
+            <code class="sc-code"><span>-colorspace</span> Gray <span>-lat</span> 25x25+3%</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -colorspace Gray -lat 25x25+3% adaptive-threshold.png" aria-label="Copy the Adaptive Threshold command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -800,7 +800,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#morphology">Morphology</a>
             <code class="sc-code"><span>-morphology</span> Dilate Diamond:6</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -morphology Dilate Diamond:6 morphology.png" aria-label="Copy the Morphology command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -morphology Dilate Diamond:6 morphology.png" aria-label="Copy the Morphology command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -816,7 +816,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#border">Border</a>
             <code class="sc-code"><span>-bordercolor</span> gold <span>-border</span> 24</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -bordercolor gold -border 24 border.png" aria-label="Copy the Border command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -bordercolor gold -border 24 border.png" aria-label="Copy the Border command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -826,7 +826,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#frame">Frame</a>
             <code class="sc-code"><span>-mattecolor</span> gray <span>-frame</span> 40x40+10+10</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -mattecolor gray -frame 40x40+10+10 frame.png" aria-label="Copy the Frame command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -mattecolor gray -frame 40x40+10+10 frame.png" aria-label="Copy the Frame command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -836,7 +836,7 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#raise">Raise</a>
             <code class="sc-code"><span>-raise</span> 30</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -raise 30 raise.png" aria-label="Copy the Raise command">Copy command</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -raise 30 raise.png" aria-label="Copy the Raise command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -845,8 +845,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/annotate.webp" alt="Annotate example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#annotate">Annotate</a>
-            <code class="sc-code"><span>-gravity</span> southwest <span>-fill</span> white <span>-pointsize</span> 90 <span>-annotate</span> +20+10 Magick</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -gravity southwest -fill white -pointsize 90 -annotate +20+10 Magick annotate.png" aria-label="Copy the Annotate command">Copy command</button>
+            <code class="sc-code"><span>-gravity</span> southeast <span>-fill</span> white <span>-pointsize</span> 90 <span>-annotate</span> +20+0 Magick</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -gravity southeast -fill white -pointsize 90 -annotate +20+0 Magick annotate.png" aria-label="Copy the Annotate command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -855,8 +855,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/draw.webp" alt="Draw example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#draw">Draw</a>
-            <code class="sc-code"><span>-fill</span> none <span>-stroke</span> gold <span>-strokewidth</span> 6 <span>-draw</span> &quot;circle 380,270 380,70&quot;</code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg -fill none -stroke gold -strokewidth 6 -draw &quot;circle 380,270 380,70&quot; draw.png" aria-label="Copy the Draw command">Copy command</button>
+            <code class="sc-code"><span>-fill</span> none <span>-stroke</span> gold <span>-strokewidth</span> 6 <span>-draw</span> &quot;circle 264,323 264,275&quot;</code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg -fill none -stroke gold -strokewidth 6 -draw &quot;circle 264,323 264,275&quot; draw.png" aria-label="Copy the Draw command">Copy command</button>
           </figcaption>
         </figure>
       </div>
@@ -865,8 +865,8 @@ description: "Explore 75+ ImageMagick operations, shown mostly on one photo of a
           <img class="sc-img" src="/image/showcase/composite.webp" alt="Composite example" width="480" height="320" loading="lazy">
           <figcaption class="p-3 d-flex flex-column flex-grow-1">
             <a class="fw-semibold text-decoration-none" href="/command-line-options/#composite">Composite</a>
-            <code class="sc-code">wizard: <span>-geometry</span> x220+20+20 <span>-composite</span></code>
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick rose.jpg wizard: -geometry x220+20+20 -composite composite.png" aria-label="Copy the Composite command">Copy command</button>
+            <code class="sc-code">wizard: <span>-geometry</span> x180+565+20 <span>-composite</span></code>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-auto sc-copy" data-cmd="magick boat.jpg wizard: -geometry x180+565+20 -composite composite.png" aria-label="Copy the Composite command">Copy command</button>
           </figcaption>
         </figure>
       </div>
