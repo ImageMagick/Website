@@ -2539,11 +2539,13 @@ $ magick noisy-scan.png -despeckle -despeckle -despeckle cleaner.png</samp></pre
 
 <p class="lead">Render text right-to-left or left-to-right.</p>
 
-<p>Choose from <code>right-to-left</code> or <code>left-to-right</code>. This sets the base direction used when laying out text for <a href="#annotate">-annotate</a>, <a href="#draw">-draw</a> <code>text</code>, <code>label:</code>, and <code>caption:</code>. It matters for scripts that are written right to left, such as Arabic and Hebrew, especially when they are mixed with left-to-right text or numbers.</p>
+<p>Choose from <code>right-to-left</code> or <code>left-to-right</code>. This sets the base direction used when laying out text for <a href="#annotate">-annotate</a>, <a href="#draw">-draw</a> <code>text</code>, <code>label:</code>, and <code>caption:</code>. It matters for scripts that are written right to left, such as Arabic and Hebrew, especially when they are mixed with left-to-right text or numbers. Without this option, the first letter of the text sets the base direction, so Arabic text is laid out correctly unless it starts with a left-to-right word.</p>
 
 <pre class="p-3 mb-2 text-body-secondary bg-body-tertiary cli"><samp>$ magick -font NotoSansArabic-Regular.ttf -direction right-to-left -pointsize 48 label:"مرحبا" arabic.png</samp></pre>
 
-<p>Requires the <a href="https://github.com/HOST-Oman/libraqm">RAQM</a> delegate library and <a href="https://en.wikipedia.org/wiki/Complex_text_layout">complex text layout</a>. Use <code>magick -version</code> and look for <code>raqm</code> in the delegates list to check whether your build includes it.</p>
+<p>Requires the <a href="https://github.com/HOST-Oman/libraqm">RAQM</a> delegate library and <a href="https://en.wikipedia.org/wiki/Complex_text_layout">complex text layout</a>. Use <code>magick -version</code> and look for <code>raqm</code> in the delegates list to check whether your build includes it. The packages of Debian, Ubuntu, and Homebrew do not: Arabic letters are drawn separately and in reverse order there. If the delegates list includes <code>pangocairo</code>, as it does on Debian and Ubuntu, use <code>pango:</code> instead, with the name of the font rather than its file:</p>
+
+<pre class="p-3 mb-2 text-body-secondary bg-body-tertiary cli"><samp>$ magick -font "Noto Sans Arabic" -pointsize 36 pango:"مرحبا" arabic.png</samp></pre>
 
 <div class="option-heading">
   <h2><a class="anchor" id="displace"></a>-displace <var>horizontal-scale</var>{<var>%</var>}{!}<br />-displace <var>horizontal-scale</var>x<var>vertical-scale</var>{<var>%</var>}{!}</h2>
