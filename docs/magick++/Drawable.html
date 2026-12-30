@@ -207,7 +207,7 @@ int main(int /*argc*/,char **/*argv*/)
 <p class="western">Color image according to paintMethod. The point method recolors the target pixel. The replace method recolors any pixel that matches the color of the target pixel. Floodfill recolors any pixel that matches the color of the target pixel and is a neighbor, whereas filltoborder recolors any neighbor pixel that is not the border color. Finally, reset recolors all pixels.</p></td></tr>
 <tr>
 <td rowspan="6" style="width:27%">
-<p class="western" style="text-align:center">DrawableCompositeImage</p></td>
+<p class="western" style="text-align:center"><a name="DrawableCompositeImage"></a>DrawableCompositeImage</p></td>
 <td style="width:21%">
 <p class="western">double x_, double y_, const std::string &amp;filename_</p></td>
 <td rowspan="2" style="width:52%">
@@ -318,7 +318,7 @@ int main(int /*argc*/,char **/*argv*/)
 <p class="western">Specify miter limit. When two line segments meet at a sharp angle and miter joins have been specified for 'lineJoin', it is possible for the miter to extend far beyond the thickness of the line stroking the path. The miterLimit' imposes a limit on the ratio of the miter length to the 'lineWidth'. The default value of this parameter is 4.</p></td></tr>
 <tr>
 <td style="width:27%">
-<p class="western" style="text-align:center">DrawablePath</p></td>
+<p class="western" style="text-align:center"><a name="DrawablePath"></a>DrawablePath</p></td>
 <td style="width:21%">
 <p class="western">const std::list&lt;Magick::VPath&gt; &amp;path_</p></td>
 <td style="width:52%">
@@ -360,7 +360,7 @@ int main(int /*argc*/,char **/*argv*/)
 <p class="western">Pop (terminate) clip path definition started by DrawablePushClipPath.</p></td></tr>
 <tr>
 <td style="width:27%">
-<p class="western" style="text-align:center">DrawablePopGraphicContext</p></td>
+<p class="western" style="text-align:center"><a name="DrawablePopGraphicContext"></a>DrawablePopGraphicContext</p></td>
 <td style="width:21%">
 <p class="western">void</p></td>
 <td style="width:52%">
@@ -374,14 +374,14 @@ int main(int /*argc*/,char **/*argv*/)
 <p class="western">Push (create) clip path definition with id_. Clip patch definition consists of subsequent drawing commands, terminated by DrawablePopClipPath.</p></td></tr>
 <tr>
 <td style="width:27%">
-<p class="western" style="text-align:center">DrawablePushGraphicContext</p></td>
+<p class="western" style="text-align:center"><a name="DrawablePushGraphicContext"></a>DrawablePushGraphicContext</p></td>
 <td style="width:21%">
 <p class="western">void</p></td>
 <td style="width:52%">
 <p class="western"><font size="2" style="font-size: 11pt">Push Graphic Context. When a graphic context is pushed, options set after the context is pushed (such as coordinate transformations, color settings, etc.) are saved to a new graphic context. This allows related options to be saved on a graphic context "stack" in order to support hierarchical nesting of options. When</font> <a href="#DrawablePopGraphicContext"><i><font size="2" style="font-size: 11pt">DrawablePopGraphicContext</font></i></a> <font size="2" style="font-size: 11pt">is used to pop the current graphic context, the options in effect during the last <i>DrawablePushGraphicContext</i> operation are restored.</font></p></td></tr>
 <tr>
 <td style="width:27%">
-<p class="western" style="text-align:center">DrawablePushPattern</p></td>
+<p class="western" style="text-align:center"><a name="DrawablePushPattern"></a>DrawablePushPattern</p></td>
 <td style="width:21%">
 <p class="western">std::string &amp;id_, ssize_t x_, ssize_t y_, size_t width_, size_t height_</p></td>
 <td style="width:52%">
@@ -389,7 +389,7 @@ int main(int /*argc*/,char **/*argv*/)
 "font-size: 11pt">DrawablePushGraphicContext</font></a> <font size="2" style="font-size: 11pt">&amp;</font> <a href="#DrawablePopGraphicContext"><font size="2" style="font-size: 11pt">DrawablePopGraphicContext</font></a> <font size="2" style="font-size: 11pt">are used to enclose a pattern definition. Pattern definitions are terminated by a</font> <a href="#DrawablePopPattern"><font size="2" style="font-size: 11pt">DrawablePopPattern</font></a> <font size="2" style="font-size: 11pt">object.</font></p></td></tr>
 <tr>
 <td style="width:27%">
-<p class="western" style="text-align:center">DrawablePopPattern</p></td>
+<p class="western" style="text-align:center"><a name="DrawablePopPattern"></a>DrawablePopPattern</p></td>
 <td style="width:21%">
 <p class="western">void</p></td>
 <td style="width:52%">
@@ -403,7 +403,7 @@ int main(int /*argc*/,char **/*argv*/)
 <p class="western">Draw a rectangle using <i>stroke</i> color and thickness from upper-left coordinates to lower-right coordinates. If a <i>fill</i> color is specified, then the object is filled.</p></td></tr>
 <tr>
 <td style="width:27%">
-<p class="western" style="text-align:center">DrawableRotation</p></td>
+<p class="western" style="text-align:center"><a name="DrawableRotation"></a>DrawableRotation</p></td>
 <td style="width:21%">
 <p class="western">double angle_</p></td>
 <td style="width:52%">
@@ -417,14 +417,14 @@ int main(int /*argc*/,char **/*argv*/)
 <p class="western">Draw a rounded rectangle using <i>stroke</i> color and thickness, with specified center coordinate, specified width and height, and specified corner width and height. If a <i>fill</i> color is specified, then the object is filled.</p></td></tr>
 <tr>
 <td style="width:27%">
-<p class="western" style="text-align:center">DrawableScaling</p></td>
+<p class="western" style="text-align:center"><a name="DrawableScaling"></a>DrawableScaling</p></td>
 <td style="width:21%">
 <p class="western">double x_, double y_</p></td>
 <td style="width:52%">
 <p class="western">Apply scaling in x and y direction while drawing objects (coordinate transformation).</p></td></tr>
 <tr>
 <td style="width:27%">
-<p class="western" style="text-align:center">DrawableSkewX</p></td>
+<p class="western" style="text-align:center"><a name="DrawableSkewX"></a>DrawableSkewX</p></td>
 <td style="width:21%">
 <p class="western">double angle_</p></td>
 <td style="width:52%">
@@ -514,7 +514,7 @@ int main(int /*argc*/,char **/*argv*/)
 <p class="western">Draw a box under rendered text using the specified color.</p></td></tr>
 <tr>
 <td style="width:27%">
-<p class="western" style="text-align:center">DrawableTranslation</p></td>
+<p class="western" style="text-align:center"><a name="DrawableTranslation"></a>DrawableTranslation</p></td>
 <td style="width:21%">
 <p class="western">double x_, double y_</p></td>
 <td style="width:52%">

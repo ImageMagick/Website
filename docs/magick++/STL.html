@@ -9,36 +9,36 @@
 <body>
 <div class="doc-section">
 <h1> Magick++ STL Support</h1>
-Magick++ provides a set of <a href="http://www.sgi.com/tech/stl/">Standard
-Template Library</a> (<a href="http://www.sgi.com/tech/stl/">STL</a> )
+Magick++ provides a set of <a href="https://stl.boost.org/">Standard
+Template Library</a> (<a href="https://stl.boost.org/">STL</a> )
 algorithms for operating across ranges of image frames in a container.
 It also provides a set of STL unary function objects to apply an
 operation on image frames in a container via an algorithm which uses
 unary function objects. A good example of a standard algorithm which is
 useful for processing containers of image frames is the STL <i><a
- href="http://www.sgi.com/tech/stl/for_each.html"> for_each</a> </i>
+ href="https://stl.boost.org/for_each.html"> for_each</a> </i>
 algorithm which invokes a unary function object on a range of container
 elements.
 <p>Magick++ uses a limited set of template argument types. The current
 template argument types are: </p>
-<a href="http://www.sgi.com/tech/stl/Container.html">Container</a>
+<a href="https://stl.boost.org/Container.html">Container</a>
 <blockquote>A container having the properties of a <a
- href="http://www.sgi.com/tech/stl/BackInsertionSequence.html"> Back
+ href="https://stl.boost.org/BackInsertionSequence.html"> Back
 Insertion Sequence</a> . Sequences support forward iterators and Back
 Insertion Sequences support the additional ability to append an element
 via push_back(). Common compatible container types are the STL &lt;<a
- href="http://www.sgi.com/tech/stl/Vector.html"> vector</a> &gt; and &lt;<a
- href="http://www.sgi.com/tech/stl/List.html">list</a> &gt; template
+ href="https://stl.boost.org/Vector.html"> vector</a> &gt; and &lt;<a
+ href="https://stl.boost.org/List.html">list</a> &gt; template
 containers. This template argument is usually used to represent an
 output container in which one or more image frames may be appended.
-Containers like STL &lt;<a href="http://www.sgi.com/tech/stl/Vector.html">vector</a>
+Containers like STL &lt;<a href="https://stl.boost.org/Vector.html">vector</a>
 &gt; which have a given default <i>capacity</i> may need to have their <i>
 capacity</i> adjusted via r<i>eserve() </i>to a larger <i>capacity</i>
 in order to support the expected final <i>size</i> . Since Magick++
 images are very small, it is likely that the default capacity of STL &lt;<a
- href="http://www.sgi.com/tech/stl/Vector.html"> vector</a> &gt; is
+ href="https://stl.boost.org/Vector.html"> vector</a> &gt; is
 sufficient for most situations.</blockquote>
-  <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+  <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
   <blockquote>An input iterator used to express a position in a
 container. These template arguments are typically used to represent a
 range of elements  with f<i>irst_</i> representing the first element to
@@ -89,8 +89,8 @@ sequences of image frames are shown in the following table: <br />
       <center><a name="animateImages"></a> <font size="-1">animateImages</font></center>
       </td>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_</font></td>
       <td><font size="-1">Animate a sequence of image frames. Image
 frames are  displayed in succession, creating an animated effect. The
@@ -103,8 +103,8 @@ only supported under  X11 at the moment.</font></td>
       </td>
       <td><font size="-1"><a href="Image++.html">Image</a>
 *appendedImage_, <a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_, bool stack_ = false</font></td>
       <td><font size="-1">Append a sequence of image frames, writing
 the result  to <i>appendedImage_.</i> All the input image frames must
@@ -119,8 +119,8 @@ image frames are stacked left-to-right otherwise top-to-bottom.</font></td>
       </td>
       <td><font size="-1"><a href="Image++.html">Image</a>
 *averagedImage_, <a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_</font></td>
       <td><font size="-1">Average a sequence of image frames, writing
 the result  to <i>averagedImage_</i>. All the input image frames must
@@ -131,10 +131,10 @@ be the same size  in pixels.</font></td>
       <center><a name="coalesceImages"></a> <font size="-1">coalesceImages</font></center>
       </td>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/Container.html"> Container</a>
+ href="https://stl.boost.org/Container.html"> Container</a>
 *coalescedImages_, <a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_</font><br />
       </td>
       <td><font size="-1">Create a coalesced image sequence obtained by
@@ -151,10 +151,10 @@ The resulting image sequence is returned via <i>coalescedImages_.</i></font></td
       <center><a name="deconstructImages"></a> <font size="-1">deconstructImages</font></center>
       </td>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/Container.html"> Container</a>
+ href="https://stl.boost.org/Container.html"> Container</a>
 *deconstructedImages_, <a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_</font></td>
       <td><font size="-1">Break down an image sequence into constituent
 parts.&#160; This is useful for creating GIF or MNG animation sequences.
@@ -166,8 +166,8 @@ the deconstructed images  are returned via <i>deconstructedImages_</i>.</font></
       <center><a name="displayImages"></a> <font size="-1">displayImages</font></center>
       </td>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_</font></td>
       <td><font size="-1">Display a sequence of image frames. Through
 use of a pop-up menu, image frames may be selected in succession. This
@@ -184,8 +184,8 @@ copy of the original if this is a problem.</font></td>
       </td>
       <td><font size="-1"><a href="Image++.html">Image</a>
 *flattenedImage_, <a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_</font></td>
       <td><font size="-1">Merge a sequence of image frames which
 represent image  layers into a single composited representation. The <i>flattenedImage_</i>
@@ -198,7 +198,7 @@ single image.</font></td>
       <center><a name="forwardFourierTransformImage"></a> <font size="-1">forwardFourierTransformImage</font></center>
       </td>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/Container.html"> Container</a>
+ href="https://stl.boost.org/Container.html"> Container</a>
 *fourierImages_, const Image &amp;image_ </font></td>
       <td><font size="-1"> Implements the discrete Fourier transform (DFT) of the image as a magnitude / phase image pair via <i>fourierImages_</i>.</font></td>
     </tr>
@@ -207,7 +207,7 @@ single image.</font></td>
       <center><a name="forwardFourierTransformImage"></a> <font size="-1">forwardFourierTransformImage</font></center>
       </td>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/Container.html"> Container</a>
+ href="https://stl.boost.org/Container.html"> Container</a>
 *fourierImages_, const Image &amp;image_, const bool magnitude_ </font></td>
       <td><font size="-1"> Implements the discrete Fourier transform (DFT) of the image either as a magnitude / phase or real / imaginary image pair via <i>fourierImages_</i>.</font></td>
     </tr>
@@ -216,8 +216,8 @@ single image.</font></td>
       <center><a name="mapImages"></a> <font size="-1">mapImages</font></center>
       </td>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_, const <a href="Image++.html">Image</a> &amp; mapImage_, bool
 dither_,&#160; bool measureError_ = false</font></td>
       <td><font size="-1">Replace the colors of a sequence of images
@@ -230,10 +230,10 @@ order to evaluate quantization error.</font></td>
       <center><a name="montageImages"></a> <font size="-1">montageImages</font></center>
       </td>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/Container.html"> Container</a>
+ href="https://stl.boost.org/Container.html"> Container</a>
 *montageImages_, <a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_, const <a href="Montage.html">Montage</a> &amp;montageOpts_</font></td>
       <td><font size="-1">Create a composite image by combining several
 separate image frames. Multiple frames may be generated in the output
@@ -243,7 +243,7 @@ parameter <i>montageOpts_</i> . Options set in the first image frame (<a
  href="Image++.html#backgroundColor"> backgroundColor,</a> <a
  href="Image++.html#borderColor">borderColor</a> , <a
  href="Image++.html#matteColor">matteColor</a> , <a
- href="Image++.html#penColor">penColor,</a> <a href="Image++.html#font">font,</a>
+ href="#penColor">penColor,</a> <a href="Image++.html#font">font,</a>
 and <a href="Image++.html#fontPointsize">fontPointsize</a> ) are also used
 as options by <i>montageImages().</i></font></td>
     </tr>
@@ -252,10 +252,10 @@ as options by <i>montageImages().</i></font></td>
       <center><a name="morphImages"></a> <font size="-1">morphImages</font></center>
       </td>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/Container.html"> Container</a>
+ href="https://stl.boost.org/Container.html"> Container</a>
 *morphedImages_, <a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_, size_t frames_</font></td>
       <td><font size="-1">Morph a sequence of image frames. This
 algorithm&#160; expands the number of image frames (output to the
@@ -268,8 +268,8 @@ frames specified by <i>frames_</i> such that the original frames morph
       <center><a name="mosaicImages"></a> <font size="-1">mosaicImages</font></center>
       </td>
       <td><font size="-1"><a href="Image++.html">Image</a> *mosaicImage_, <a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_</font></td>
       <td><font size="-1">Inlay a number of images to form a single
 coherent picture. The <i>mosicImage_</i> argument is updated with a
@@ -279,8 +279,8 @@ through <i>last_</i> .</font></td>
     <tr>
       <td><center><a name="quantizeImages"></a> <font size="-1">quantizeImages</font></center></td>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_, bool measureError_ = false</font></td>
       <td><font size="-1">Quantize colors in images using current
 quantization settings. Set <i>measureError_</i> to <i>true</i> in order
@@ -291,7 +291,7 @@ to measure quantization  error.</font></td>
       <center><a name="readImages"></a> <font size="-1">readImages</font></center>
       </td>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/Container.html"> Container</a>
+ href="https://stl.boost.org/Container.html"> Container</a>
 *sequence_, const std::string &amp;imageSpec_</font></td>
       <td><font size="-1">Read a sequence of image frames into existing
 container (appending to container <i>sequence_</i>) with image names
@@ -299,7 +299,7 @@ specified in the UTF-8 string <i>imageSpec_</i>.</font></td>
     </tr>
     <tr>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/Container.html"> Container</a>
+ href="https://stl.boost.org/Container.html"> Container</a>
 *sequence_, const <a href="Blob.html">Blob</a> &amp;blob_</font></td>
       <td><font size="-1">Read a sequence of image frames into existing
 container (appending to container sequence_) from <a href="Blob.html">Blob</a>
@@ -310,8 +310,8 @@ blob_.</font></td>
       <center><a name="writeImages"></a> <font size="-1">writeImages</font></center>
       </td>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_, const std::string &amp;imageSpec_, bool adjoin_ = true</font></td>
       <td><font size="-1">Write images in container to file specified
 by string <i>imageSpec_</i>. Set <i>adjoin_ </i>to false to write a
@@ -326,8 +326,8 @@ this is a problem.</font></td>
     </tr>
     <tr>
       <td><font size="-1"><a
- href="http://www.sgi.com/tech/stl/InputIterator.html"> InputIterator</a>
-first_, <a href="http://www.sgi.com/tech/stl/InputIterator.html">InputIterator</a>
+ href="https://stl.boost.org/InputIterator.html"> InputIterator</a>
+first_, <a href="https://stl.boost.org/InputIterator.html">InputIterator</a>
 last_, <a href="Blob.html">Blob</a> *blob_, bool adjoin_ = true</font></td>
       <td><font size="-1">Write images in container to in-memory BLOB
 specified by <a href="Blob.html">Blob</a> blob_. Set adjoin_ to false to
