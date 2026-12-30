@@ -87,22 +87,28 @@ description: "ImageMagick is a powerful open-source software suite for creating,
       <input type="text" id="featureSearch" class="form-control" placeholder="Filter capabilities (e.g., blur, animation)...">
     </div>
   </div>
+<!-- Featured: Showcase (sits above the scroll area; still matched by the filter) -->
+<div class="feature-item px-2 mb-3" data-title="ImageMagick Showcase">
+  <div class="card im-card overflow-hidden border-2 border-primary bg-primary-subtle">
+    <div class="row g-0">
+      <div class="col-sm-5">
+        <img src="/image/showcase/boat.jpg" alt="" class="w-100 h-100 object-fit-cover" style="min-height: 180px; max-height: 240px;">
+      </div>
+      <div class="col-sm-7 d-flex flex-column justify-content-center align-items-start p-4">
+        <span class="badge text-bg-primary mb-2">Examples</span>
+        <h4 class="fw-bold mb-2">ImageMagick Showcase</h4>
+        <p class="text-body-secondary mb-3">See what 75+ operations do to one boat, each with a command to copy.</p>
+        <a href="/examples/" class="btn btn-primary fw-semibold stretched-link">Browse the examples</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Scrollable Wrapper -->
 <div style="max-height: 75svh; overflow-y: auto; overflow-x: hidden;">
 
   <!-- Interactive Grid Container -->
   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 mx-0" id="featureGrid">
-
-    <!-- Examples -->
-    <div class="col feature-item" data-title="ImageMagick Showcase">
-      <div class="card h-100 im-card p-3">
-        <div class="d-flex justify-content-between align-items-start mb-2">
-          <a href="/examples/" class="fw-bold text-decoration-none fs-6">ImageMagick Showcase</a>
-          <span class="badge bg-secondary-subtle text-secondary-emphasis">Examples</span>
-        </div>
-        <p class="small text-body-secondary mb-0">See what 75+ operations do to one boat, each with a command to copy.</p>
-      </div>
-    </div>
 
     <!-- Animation -->
     <div class="col feature-item" data-title="Animation">
@@ -520,6 +526,9 @@ description: "ImageMagick is a powerful open-source software suite for creating,
         </div>
         <p class="small text-body-secondary mb-0">Convenient access to pixels outside the image boundaries.</p>
       </div>
+    </div>
+
+  </div>
 </div>
 </section>
 
